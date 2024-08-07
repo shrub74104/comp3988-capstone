@@ -1,11 +1,11 @@
 # Meeting Minutes
 
-## Subject: Client Meeting 1
+## Subject: Group Meeting 1
 ## Facilitator:
 ## Prepared by: 
-## Mode: Zoom
-## Date: 8/8/24
-## Time: 4:30
+## Mode: In person
+## Date: 9/8/24
+## Time: 10am
 ## Attendees:
 - [Attendee 1]
 - [Attendee 2]
@@ -16,18 +16,17 @@
 - 
 
 ## Agenda:
-1. Project Scope
-2. What has been completed?
-3. What is in progress?
-4. What is working well?
-5. What needs improvement?
-6. Reminders
-7. Tasks to be completed by next meeting
+1. What has been completed?
+2. What is in progress?
+3. What is working well?
+4. What needs improvement?
+5. Reminders
+6. Tasks to be completed by next meeting
 
 
 ## Meeting Notes:
 
-### 1. Project Scope
+### 1. [Agenda Item 1]
 - **Discussion:** [Brief summary of discussion]
 - **Decisions:** [Decisions made regarding this item]
 - **Action Items:** [Assigned actions and responsible persons]
