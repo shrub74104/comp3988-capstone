@@ -3,52 +3,55 @@
 ## Week 2
 
 ### Subject: Group Meeting 1
-### Facilitator:
-### Prepared by: 
+### Facilitator: N/A
+### Prepared by: N/A
 ### Mode: In person
 ### Date: 9/8/24
 ### Time: 10am
 ### Attendees:
-- [Attendee 1]
-- [Attendee 2]
-- [Attendee 3]
-- [Attendee 4]
+- Martin
+- Sam
+- Max
 
 #### Absentees
-- 
+- Zac (Sick)
 
 ### Agenda:
-1. What has been completed?
-2. What is in progress?
-3. What is working well?
-4. What needs improvement?
+1. Recap of client meeting
+2. Group Contract
+3. Project scope
+4. Deed Polls
 5. Reminders
 6. Tasks to be completed by next meeting
 
 
 ### Meeting Notes:
 
-#### 1. [Agenda Item 1]
-- **Discussion:** [Brief summary of discussion]
-- **Decisions:** [Decisions made regarding this item]
-- **Action Items:** [Assigned actions and responsible persons]
+#### 1. Review of Client Meeting
+- **Discussion:** A quick recap of the client meeting was given to Max
 
-#### 2. [Agenda Item 2]
-- **Discussion:** [Brief summary of discussion]
-- **Decisions:** [Decisions made regarding this item]
-- **Action Items:** [Assigned actions and responsible persons]
 
-#### 3. [Agenda Item 3]
-- **Discussion:** [Brief summary of discussion]
-- **Decisions:** [Decisions made regarding this item]
-- **Action Items:** [Assigned actions and responsible persons]
+#### 2. Group Contract
+- **Discussion:** Group contract was worked through and signed by whole team.
+- **Decisions:** Waiting for deed polls to be signed to submit this since they all go to the same submission portal.
+- **Action Items:** To be submitted by Martin on Monday with deed polls.
+
+#### 3. Project Scope
+- **Discussion:** Exploring how BIM can be used to create innovative literature that has not yet been done. A thorough literature review will need to be conducted so that we avoid any existing studies.
+- **Decisions:** We began filling out the project scope statement. This will require further work.
+- **Action Items:** Project scope to be submitted by Monday.
+
+#### 3. Deed Polls
+- **Discussion:** Need to fill out deed polls and upload them to bitbucket.
+- **Decisions:** Each member is responsible for their own deed poll.
+- **Action Items:** Deed polls to be uploaded to bitbucket by next group meeting so they can be submitted.
 
 ### Other Business:
-- [Any additional topics or discussions not on the agenda]
+- None.
 
 ### Next Meeting:
-- **Date:** [Insert Date]
-- **Time:** [Insert Time]
-- **Location:** [Insert Location]
+- **Date:** 12/8/24
+- **Time:** 4pm
+- **Location:** Zoom
 
 
