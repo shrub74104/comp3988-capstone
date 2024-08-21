@@ -43,9 +43,4 @@
 - **Time:** [Insert Time]
 - **Location:** [Insert Location]
 
-### Notes Prepared By:
-- [Your Name]
 
----
-
-*These minutes were approved on [Approval Date].*
