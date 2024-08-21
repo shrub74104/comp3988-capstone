@@ -45,7 +45,7 @@
 
 | Zac | Martin | Sam | Max |
 | --- | --- | --- | --- |
-| Slide 2 | Slides 3-6  | Slides 7-8  | Slides 9-10  |
+| Slide 2 | Slides 3-5  | Slides 6-8  | Slides 9-10  |
 | Intro | Aim & Scope & Limitations | Sucess criteria & objectives | Timeline & deliverables & roles |
 
 ### Next Meeting:

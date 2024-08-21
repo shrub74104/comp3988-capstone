@@ -26,7 +26,7 @@
 
 | Zac | Martin | Sam | Max |
 | --- | --- | --- | --- |
-| Slide 2 | Slides 3-6  | Slides 7-8  | Slides 9-10  |
+| Slide 2 | Slides 3-5  | Slides 6-8  | Slides 9-10  |
 - **Action Items:** Each person will write their speech for their respective slides.
 
 
