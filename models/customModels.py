@@ -45,3 +45,12 @@ def linear(in_shape, out_shape):
     model = Model(inputs=input_layer, outputs=output_layer)
     model.compile(optimizer='adam', loss='mse', metrics=[r_squared])
     return model
+
+class LearningRecorder(tf.keras.callbacks.Callback):
+    def on_train_begin(self, logs=None):
+        self.r_squared = []
+        self.val_r_squared = []
+    
+    def on_epoch_end(self, epoch, logs=None):
+        self.r_squared.append(logs.get('r_squared'))
+        self.val_r_squared.append(logs.get('val_r_squared'))
