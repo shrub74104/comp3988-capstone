@@ -1,5 +1,6 @@
 # Group Roles
 All roles were rotated in weeks 2-4 so find the best fits for our group.
+
 - Tracker
 - Manager
 - Customer
