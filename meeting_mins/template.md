@@ -20,17 +20,17 @@
 
 ### Meeting Notes:
 
-##### 1. [Agenda Item 1]
+#### 1. [Agenda Item 1]
 - **Discussion:** [Brief summary of discussion]
 - **Decisions:** [Decisions made regarding this item]
 - **Action Items:** [Assigned actions and responsible persons]
 
-##### 2. [Agenda Item 2]
+#### 2. [Agenda Item 2]
 - **Discussion:** [Brief summary of discussion]
 - **Decisions:** [Decisions made regarding this item]
 - **Action Items:** [Assigned actions and responsible persons]
 
-##### 3. [Agenda Item 3]
+#### 3. [Agenda Item 3]
 - **Discussion:** [Brief summary of discussion]
 - **Decisions:** [Decisions made regarding this item]
 - **Action Items:** [Assigned actions and responsible persons]
