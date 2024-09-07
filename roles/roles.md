@@ -1,5 +1,5 @@
 # Group Roles
-All roles were rotated in weeks 2-4 so find the best fits for our group.
+All roles were rotated in weeks 2-4 to find the best fits for our group.
 
 - Tracker
 - Manager
@@ -20,4 +20,4 @@ All roles were rotated in weeks 2-4 so find the best fits for our group.
 
 | Zac | Martin | Sam | Max |
 | --- | --- | --- | --- |
-| Doomsayer, Customer, Report writer, Tester | Client Liason, Tracker, Report writer, XP expert  | Programmer, Report writer, XP expert, Researcher   | Manager, Coach, Report writer, Bitbucket expert   |
+| Doomsayer, Customer, Report writer, Tester | Client Liason, Tracker, Report writer, XP expert  | Programmer, Report writer, XP expert, Researcher   | Manager, Coach, Report writer, Data science and machine learning expert   |
