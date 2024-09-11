@@ -59,19 +59,19 @@ def build_transformer_model(input_dim, out_shape, d_model, num_heads, ff_dim, nu
 
 
 def transformer(in_shape, out_shape):
-    model = build_transformer_model(input_dim=in_shape, out_shape=out_shape, d_model=128, num_heads=8, ff_dim=256, num_layers=4)
-    model.compile(optimizer=Adam(learning_rate=1e-4), loss='mse', metrics=[r_squared])
+    model = build_transformer_model(input_dim=in_shape, out_shape=out_shape, d_model=256, num_heads=16, ff_dim=512, num_layers=4)
+    model.compile(optimizer=Adam(learning_rate=1e-5), loss='mse', metrics=[r_squared])
     return model
 
 def linear(in_shape, out_shape):
     input_layer = Input(shape=(in_shape,))
-    
-    x = Dense(512, activation='relu', kernel_regularizer=regularizers.l2(1e-4))(input_layer)  # Reduced units
+    dim = 128
+    x = Dense(4*dim, activation='relu', kernel_regularizer=regularizers.l2(1e-4))(input_layer)  # Reduced units
     x = BatchNormalization()(x)
-    x = Dropout(0.4)(x)
-    x = Dense(256, activation='relu', kernel_regularizer=regularizers.l2(1e-4))(x)  # Reduced units
+    x = Dropout(0.3)(x)
+    x = Dense(2*dim, activation='relu', kernel_regularizer=regularizers.l2(1e-4))(x)  # Reduced units
     x = BatchNormalization()(x)
-    x = Dropout(0.4)(x)
+    x = Dropout(0.3)(x)
 
     output_layer = Dense(out_shape, activation='linear')(x)
 
@@ -86,7 +86,7 @@ def concat(num_in, max_sequence_length, out_shape):
 
     # Numerical input branch
     numerical_input = Input(shape=(num_in,), name='numerical_input')
-    numerical_dense = Dense(512, activation='relu')(numerical_input)
+    numerical_dense = Dense(1024, activation='relu')(numerical_input)
     numerical_dense = BatchNormalization()(numerical_dense)
 
     # Text input branch
@@ -95,13 +95,13 @@ def concat(num_in, max_sequence_length, out_shape):
     # Embedding layer with input_length
     embedding_layer = Embedding(input_dim=vocab_size, output_dim=embedding_dim)(text_input)
 
-    lstm_out = LSTM(512)(embedding_layer)
+    lstm_out = LSTM(1024)(embedding_layer)
 
     # Concatenate numerical and text branches
     combined = Concatenate()([numerical_dense, lstm_out])
 
     # Dense layers after concatenation
-    combined_dense = Dense(512, activation='relu')(combined)
+    combined_dense = Dense(1024, activation='relu')(combined)
     combined_dense = BatchNormalization()(combined_dense)
     output = Dense(out_shape, activation='linear')(combined_dense)  # Adjust activation for the task (e.g., regression or classification)
 
