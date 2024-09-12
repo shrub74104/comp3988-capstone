@@ -8,6 +8,7 @@ import tensorflow.keras.backend as K
 from tensorflow.keras.losses import CategoricalCrossentropy
 from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.layers import BatchNormalization
+from sklearn.metrics import mean_squared_error, r2_score, mean_absolute_error
 
 def r_squared(y_true, y_pred):
     ss_res = K.sum(K.square(y_true - y_pred)) 
@@ -60,7 +61,7 @@ def build_transformer_model(input_dim, out_shape, d_model, num_heads, ff_dim, nu
 
 def transformer(in_shape, out_shape):
     model = build_transformer_model(input_dim=in_shape, out_shape=out_shape, d_model=256, num_heads=16, ff_dim=512, num_layers=4)
-    model.compile(optimizer=Adam(learning_rate=1e-5), loss='mse', metrics=[r_squared])
+    model.compile(optimizer=Adam(learning_rate=1e-5), loss='mse', metrics=['mae', r_squared])
     return model
 
 def linear(in_shape, out_shape):
@@ -76,7 +77,7 @@ def linear(in_shape, out_shape):
     output_layer = Dense(out_shape, activation='linear')(x)
 
     model = Model(inputs=input_layer, outputs=output_layer)
-    model.compile(optimizer=Adam(learning_rate=1e-4), loss='mse', metrics=[r_squared])
+    model.compile(optimizer=Adam(learning_rate=1e-4), loss='mse', metrics=['mae', r_squared])
 
     return model
 
@@ -107,21 +108,21 @@ def concat(num_in, max_sequence_length, out_shape):
 
     # Model
     model = Model(inputs=[numerical_input, text_input], outputs=output)
-    model.compile(optimizer='adam', loss='binary_crossentropy', metrics=[r_squared])
+    model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['mae', r_squared])
 
     model.summary()
     return model
 
 class LearningRecorder(tf.keras.callbacks.Callback):
     def on_train_begin(self, logs=None):
-        self.accuracy = []
-        self.val_accuracy = []
+        self.mae = []
+        self.val_mae = []
         self.r_squared = []
         self.val_r_squared = []
     
     def on_epoch_end(self, epoch, logs=None):
-        self.accuracy.append(logs.get('accuracy'))
-        self.val_accuracy.append(logs.get('val_accuracy'))
+        self.mae.append(logs.get('mae'))
+        self.val_mae.append(logs.get('val_mae'))
         self.r_squared.append(logs.get('r_squared'))
         self.val_r_squared.append(logs.get('val_r_squared'))
         
