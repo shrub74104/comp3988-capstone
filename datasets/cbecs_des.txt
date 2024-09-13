@@ -1,0 +1,679 @@
+PUBCLIM ASHRAE climate zone We have adopted new climate zone
+designations based on groups of
+county-level American Society of
+Heating, Refrigerating and AirConditioning Engineers (ASHRAE)
+climate zones.
+NFLOOR Number of floors Number of floors 10–14 was coded
+as 994, and 15 or more floors was
+coded as 995.
+NELVTR Number of elevators More than 30 elevators was coded
+as 995.
+NESLTR Number of escalators More than 10 escalators was coded
+as 995.
+YRCON Year of construction Withheld for disclosure avoidance
+YRCONC Year of construction category The Before 1920 and 1920 to 1945
+categories were combined.
+ONEACT One activity in building Removed for data quality or
+disclosure risk concerns
+ACT1 First activity in building Removed for data quality or
+disclosure risk concerns
+ACT2 Second activity in building Removed for data quality or
+disclosure risk concerns
+ACT3 Third activity in building Removed for data quality or
+disclosure risk concerns
+ACT1PCT Percent used for first activity Removed for data quality or
+disclosure risk concerns
+ACT2PCT Percent used for second activity Removed for data quality or
+disclosure risk concerns
+ACT3PCT Percent used for third activity Removed for data quality or
+disclosure risk concerns
+MONCON Month ready for occupancy No longer available
+FREESTN Freestanding building No longer available
+EQGLSS Equal glass on all sides Question no longer asked
+SUNGLS Glass sides most sunlight Question no longer asked
+RENWLL Exterior wall replacement Question no longer asked
+CUBE Open plan office space Question no longer asked
+CUBEC Percentage open plan Question no longer asked
+CUBELOC Location of open plan Question no longer asked
+GENR Energy used for electricity
+generation
+Use electricity generation capability
+(CAPGEN) instead
+FURNP Percentage heated by furnace Replaced with energy source specific
+variables
+PKGHP Percentage heated by packaged
+heating
+Replaced with energy source specific
+variables
+BOILP Percentage heated by boiler Replaced with energy source specific
+variables
+STHWP Percentage heated by district
+steam or hot water
+Replaced with energy source specific
+variables
+HTPHP Percentage heated by heat pumps Replaced with energy source specific
+variables
+SLFCNP Percentage heated by individual
+space heaters
+Replaced with energy source specific
+variables
+OTHTP Percentage heated by other
+heating equipment
+Replaced with energy source specific
+variables
+PKGHTTYP Type of packaged heating Question no longer asked
+PKGFURN Packaged heating component:
+furnace
+Question no longer asked
+PKGHTP Packaged heating component: heat
+pump
+Use heat pump in packaged unit
+(PKGHPH)
+PKGCOIL Packaged heating component:
+heating coil
+Question no longer asked
+PKGPIU Packaged heating component:
+powered induction unit
+Question no longer asked
+PKGDUCT Packaged heating component: duct
+reheat
+Duct reheat is now collected as
+separate equipment or energy
+source combinations
+BLRINDC Boiler system: induction units Collected as part of boiler heat
+distribution: fan coil or induction
+units (BLRFNCL)
+BLRLOOP Boiler system: water loop heat
+pump
+Collected as part of boiler heat
+distribution (BLRWTLP)
+BLRPKG Boiler system: packaged unit Question no longer asked
+DHRAD District heat system: radiators Collected as part of district heat
+distribution (RADIATR_ST and
+RADIATR_HW)
+DHFNCL District heat system: fan coil units
+in rooms
+Collected as part of district heat
+distribution: fan coil or induction
+units (FANCOIL_ST and
+FANCOIL_HW)
+DHINDC District heat system: induction
+units
+Collected as part of district heat
+distribution: fan coil or induction
+units (FANCOIL_ST and
+FANCOIL_HW)
+DHLOOP District heat system: water loop
+heat pump
+Collected as part of district heat
+distribution (WTLOOP_ST and
+WTLOOP_HW)
+DHAIR District heat system: central air
+handler
+Collected as part of district heat
+distribution (AIRHAND_ST and
+AIRHAND_HW)
+DHPKG District heat system: packaged unit Question no longer asked
+DHDUCT District heat system: duct reheat Collected as part of district heat
+distribution (REHEAT_ST and
+REHEAT_HW)
+HPHPKG Heat pump heating system:
+packaged unit
+Question no longer asked
+HPHSPLT Heat pump heating system: split
+system
+Question has been replaced by one
+that distinguishes split systems from
+packaged terminal heat pumps
+(HPHPTHP)
+HPHROOM Heat pump heating system:
+individual room heat pump
+Question no longer asked
+HPHMINI Heat pump heating system:
+ductless mini-split
+Question no longer asked
+HPHBKUP Heat pump backup energy source Question no longer asked
+SHRDNT Individual heater: infrared radiant Question no longer asked
+SHBBRD Individual heater: baseboard Question no longer asked
+SHPORT Individual heater: portable space
+heater
+Question no longer asked
+SHWALL Individual heater: wall heater Question no longer asked
+SHFURN Individual heater: individual
+furnace
+Question no longer asked
+SHUNIT Individual heater: unit heater Question no longer asked
+SHPTAC Individual heater: heating element
+in PTAC
+Question no longer asked
+OTSTRP Other heat component: heating
+coil or heat strip
+Question no longer asked
+OTDUCT Other heat component: duct or
+electric reheat
+Duct reheat is now collected as
+separate equipment or energy
+source combinations
+OTPIU Other heat component: powered
+induction units
+Question no longer asked
+HTVCAV Heating ventilation: central air
+handling with constant air volume
+(CAV)
+Question no longer asked
+HTVVAV Heating ventilation: central air
+handling with variable air volume
+(VAV)
+Collected as part of airflow control
+question (VAV)
+HTVFLR Heating ventilation: underfloor air
+distribution
+Question no longer asked
+HTVOAS Heating ventilation: dedicated
+outside air system
+Collected as part of airflow control
+question (DOAS)
+HTVDEM Heating ventilation: demand
+controlled ventilation
+Collected as part of airflow control
+question (DCV)
+HTVNON Heating ventilation: none of these Question no longer asked
+HWCOOL District hot water used for cooling Question no longer asked
+RCACP Percentage cooled by central A/C Replaced with energy source specific
+variables
+PKGCP Percentage cooled by packaged
+A/C units
+Replaced with energy source specific
+variables
+CHILP Percentage cooled by central
+chillers
+Replaced with energy source specific
+variables
+CHWTP Percentage cooled by district
+chilled water
+Replaced with energy source specific
+variables
+HTPCP Percentage cooled by heat pumps Replaced with energy source specific
+variables
+ACWNWP Percentage cooled by individual
+room A/C
+Replaced with energy source specific
+variables
+EVAPP Percentage cooled by swamp
+coolers
+Replaced with energy source specific
+variables
+OTCLP Percentage cooled by other cooling
+equipment
+Replaced with energy source specific
+variables
+PKGCLTYP Type of packaged cooling Question no longer asked
+HTRCHLR Heater chiller Question no longer asked
+CHLINDC Chiller system: induction units Collected as part of chiller
+distribution: fan coil or induction
+units (CHLFNCL)
+CHLLOOP Chiller system: water loop heat
+pump
+Collected as part of chiller
+distribution (CHLWTLP)
+CHLPKG Chiller system: packaged unit Question no longer asked
+CHLDUCT Chiller system: duct reheat Collected as part of chiller
+distribution: fan coil or induction
+units (CWFNCL)
+DCWAIR District chilled water (CW) system:
+central air handler
+Collected as part of district chilled
+water distribution (CWAIR)
+DCWFNCL District CW system: fan coil units in
+rooms
+Collected as part of district chilled
+water distribution: fan coil or
+induction units (CWFNCL)
+DCWINDC District CW system: induction units Collected as part of district chilled
+water distribution: fan coil or
+induction units (CWFNCL)
+DCWLOOP District CW system: water loop
+heat pump
+Collected as part of district chilled
+water distribution (CWWTLP)
+DCWBEAM District CW system: chilled beam Collected as part of district chilled
+water distribution (CWBEAM)
+DCWPKG District CW system: packaged unit Question no longer asked
+DCWDUCT District CW system: duct reheat Question no longer asked
+HPCPKG Heat pump cooling system:
+packaged unit
+Question no longer asked
+HPCSPLT Heat pump cooling system: split
+system
+Question has been replaced by one
+that distinguishes split systems from
+packaged terminal heat pumps
+(HPCPTHP)
+HPCROOM Heat pump cooling system:
+individual room heat pump
+Question no longer asked
+HPCMINI Heat pump cooling system:
+ductless mini-split
+Question no longer asked
+HPCVRF Heat pump cooling system:
+variable refrigerant flow
+Collected in VRF system question
+(VRF)
+CLVCAV Cooling ventilation: central airhandling unit with CAV
+Question no longer asked
+CLVVAV Cooling ventilation: central airhandling unit with VAV
+Collected as part of airflow control
+question (VAV)
+CLVFLR Cooling ventilation: underfloor air
+distribution
+Question no longer asked
+SHPTAC Individual heater: heating element
+in PTAC
+Question no longer asked
+OTSTRP Other heat component: heating
+coil or heat strip
+Question no longer asked
+OTDUCT Other heat component: duct or
+electric reheat
+Duct reheat is now collected as
+separate equipment or energy
+source combinations
+OTPIU Other heat component: powered
+induction units
+Question no longer asked
+HTVCAV Heating ventilation: central air
+handling with constant air volume
+(CAV)
+Question no longer asked
+HTVVAV Heating ventilation: central air
+handling with variable air volume
+(VAV)
+Collected as part of airflow control
+question (VAV)
+HTVFLR Heating ventilation: underfloor air
+distribution
+Question no longer asked
+HTVOAS Heating ventilation: dedicated
+outside air system
+Collected as part of airflow control
+question (DOAS)
+HTVDEM Heating ventilation: demand
+controlled ventilation
+Collected as part of airflow control
+question (DCV)
+HTVNON Heating ventilation: none of these Question no longer asked
+HWCOOL District hot water used for cooling Question no longer asked
+RCACP Percentage cooled by central A/C Replaced with energy source specific
+variables
+PKGCP Percentage cooled by packaged
+A/C units
+Replaced with energy source specific
+variables
+CHILP Percentage cooled by central
+chillers
+Replaced with energy source specific
+variables
+CHWTP Percentage cooled by district
+chilled water
+Replaced with energy source specific
+variables
+HTPCP Percentage cooled by heat pumps Replaced with energy source specific
+variables
+ACWNWP Percentage cooled by individual
+room A/C
+Replaced with energy source specific
+variables
+EVAPP Percentage cooled by swamp
+coolers
+Replaced with energy source specific
+variables
+OTCLP Percentage cooled by other cooling
+equipment
+Replaced with energy source specific
+variables
+PKGCLTYP Type of packaged cooling Question no longer asked
+HTRCHLR Heater chiller Question no longer asked
+CHLINDC Chiller system: induction units Collected as part of chiller
+distribution: fan coil or induction
+units (CHLFNCL)
+CHLLOOP Chiller system: water loop heat
+pump
+Collected as part of chiller
+distribution (CHLWTLP)
+CHLPKG Chiller system: packaged unit Question no longer asked
+CHLDUCT Chiller system: duct reheat Collected as part of chiller
+distribution: fan coil or induction
+units (CWFNCL)
+DCWAIR District chilled water (CW) system:
+central air handler
+Collected as part of district chilled
+water distribution (CWAIR)
+DCWFNCL District CW system: fan coil units in
+rooms
+Collected as part of district chilled
+water distribution: fan coil or
+induction units (CWFNCL)
+DCWINDC District CW system: induction units Collected as part of district chilled
+water distribution: fan coil or
+induction units (CWFNCL)
+DCWLOOP District CW system: water loop
+heat pump
+Collected as part of district chilled
+water distribution (CWWTLP)
+DCWBEAM District CW system: chilled beam Collected as part of district chilled
+water distribution (CWBEAM)
+DCWPKG District CW system: packaged unit Question no longer asked
+DCWDUCT District CW system: duct reheat Question no longer asked
+HPCPKG Heat pump cooling system:
+packaged unit
+Question no longer asked
+HPCSPLT Heat pump cooling system: split
+system
+Question has been replaced by one
+that distinguishes split systems from
+packaged terminal heat pumps
+(HPCPTHP)
+HPCROOM Heat pump cooling system:
+individual room heat pump
+Question no longer asked
+HPCMINI Heat pump cooling system:
+ductless mini-split
+Question no longer asked
+HPCVRF Heat pump cooling system:
+variable refrigerant flow
+Collected in VRF system question
+(VRF)
+CLVCAV Cooling ventilation: central airhandling unit with CAV
+Question no longer asked
+CLVVAV Cooling ventilation: central airhandling unit with VAV
+Collected as part of airflow control
+question (VAV)
+CLVFLR Cooling ventilation: underfloor air
+distribution
+Question no longer asked
+CLVOAS Cooling ventilation: dedicated
+outside air system
+Collected as part of airflow control
+question (DOAS)
+CLVDEM Cooling ventilation: demand
+controlled ventilation
+Collected as part of airflow control
+question (DCV)
+CLVNON Cooling ventilation: none of these
+types
+Question no longer asked
+RDHTNF Heating reduced during 24-hour
+period
+Collected as part of how reduce
+heating (HWRDHT)
+RDCLNF Cooling reduced during 24-hour
+period
+Collected as part of how reduce
+cooling (HWRDCL)
+ECNTYPE Type of economizer Question no longer asked
+INSTWT Instant hot water Question no longer asked
+SOCOOK Solar used for cooking Question no longer asked
+SOMANU Solar used for manufacturing Question no longer asked
+TOGRID Deliver electricity to grid Question no longer asked
+ELLOCUT Electricity from local utility Question no longer asked
+ELNONLU Electricity from independent
+power producer or non-local utility
+Question no longer asked
+ELOTSRC Electricity from some other source Question no longer asked
+ELCPLT Electricity from central plant Question no longer asked
+ELLUPCT Percentage of electricity from local
+utility
+Question no longer asked
+NGSRC How purchase natural gas Question no longer asked
+AMIMETER Advanced metering infrastructure
+smart metering
+Question no longer asked
+FLATC Flat screen category Question no longer asked
+PRNTRN Number of printers Questionnaire updated to ask about
+large and small combination office
+devices
+PRNTYP Type of printers Question no longer asked
+COPIER Photocopiers Questionnaire updated to ask about
+large and small combination office
+devices
+COPIERN Number of photocopiers Questionnaire updated to ask about
+large and small combination office
+devices
+FAX Fax machines Questionnaire updated to ask about
+large and small combination office
+devices
+RDLTNF Lighting reduced during off hours This variable is no longer derived,
+but all the percentage lighting
+variables are available
+DRVTHRU Drive-thru window
+EGYUSED Energy used in building
+SOPANEL Solar panels used to generate electricity
+SOTHERM Solar thermal energy used
+REHEAT Duct reheat used for heating
+FIREPLC Fireplaces used for heating
+PKGHT_EL Packaged central units powered by electricity
+BOILER_EL Boilers powered by electricity
+HTPMPH_EL Heat pumps powered by electricity
+FURNAC_EL Furnaces powered by electricity
+SLFCON_EL Individual space heaters powered by electricity
+FIREPLC_EL Fireplaces powered by electricity
+REHEAT_EL Duct reheat powered by electricity
+OTHTEQ_EL Other heating equip powered by electricity
+PKGHT_NG Packaged central units fueled by natural gas
+BOILER_NG Boilers fueled by natural gas
+HTPMPH_NG Heat pumps fueled by natural gas
+FURNAC_NG Furnaces fueled by natural gas
+SLFCON_NG Individual space heaters fueled by natural gas
+FIREPLC_NG Fireplaces fueled by natural gas
+OTHTEQ_NG Other heating equip fueled by natural gas
+BOILER_FK Boilers fueled by fuel oil
+FURNAC_FK Furnaces fueled by fuel oil
+SLFCON_FK Individual space heaters fueled by fuel oil
+OTHTEQ_FK Other heating equip fueled by fuel oil
+PKGHT_PR Packaged central units fueled by propane
+BOILER_PR Boilers fueled by propane
+HTPMPH_PR Heat pumps fueled by propane
+FURNAC_PR Furnaces fueled by propane
+SLFCON_PR Individual space heaters fueled by propane
+FIREPLC_PR Fireplaces fueled by propane
+OTHTEQ_PR Other heating equip fueled by propane
+DIST_ST District steam system
+AIRHAND_ST Central air handlers for steam distribution
+FANCOIL_ST Fan coil or induction units for steam distribution
+REHEAT_ST Duct reheat for steam distribution
+RADIATR_ST Radiators for steam distribution
+RADFLR_ST Radiant floor or ceiling panels for steam distribution
+WTLOOP_ST Water loop heat pump for steam distribution
+OTDIST_ST Other type of steam distribution
+DIST_HW District hot water system
+AIRHAND_HW Central air handlers for hot water distribution
+FANCOIL_HW Fan coil or induction units for hot water distribution
+REHEAT_HW Duct reheat for hot water distribution
+RADIATR_HW Radiators for hot water distribution
+RADFLR_HW Radiant floor or ceiling panels for hot water distribution
+WTLOOP_HW Water loop heat pump for hot water distribution
+OTDIST_HW Other type of hot water distribution
+FURNAC_WO Furnaces fueled by wood
+SLFCON_WO Individual space heaters fueled by wood
+FIREPLC_WO Fireplaces fueled by wood
+OTHTEQ_WO Other heating equip fueled by wood
+BOILER_CO Boilers fueled by coal
+FURNAC_CO Furnaces fueled by coal
+OTHTEQ_CO Other heating equip fueled by coal
+SOTHERM_SO Solar thermal heating equipment
+PKGHT_OT Packaged central units fueled by other source
+BOILER_OT Boilers fueled by other source
+FURNAC_OT Furnaces fueled by other source
+SLFCON_OT Individual space heaters fueled by other source
+OTHTEQ_OT Other heating equip fueled by other source
+BLRAIR_HT1 Central air handlers for boiler distribution
+BLRFNCL_HT1 Fan coil or induction units for boiler distribution
+BLRDUCT_HT1 Duct reheat for boiler distribution
+BLRRAD_HT1 Radiators for boiler distribution
+BLRRDFL_HT1 Radiant floor or ceiling panels for boiler distribution
+BLRWTLP_HT1 Water loop heat pump for boiler distribution
+BLROTD_HT1 Other type of boiler distribution
+BLRAIR_EL2 Central air handlers for electric boiler distribution
+BLRFNCL_EL2 Fan coil or induction units for electric boiler distribution
+BLRDUCT_EL2 Duct reheat for electric boiler distribution
+BLRRAD_EL2 Radiators for electric boiler distribution
+BLRRDFL_EL2 Radiant floor or ceiling panels for electric boiler distribution
+BLRWTLP_EL2 Water loop heat pump for electric boiler distribution
+BLROTD_EL2 Other type of electric boiler distribution
+BLRAIR_NG2 Central air handlers for natural gas boiler distribution
+BLRFNCL_NG2 Fan coil or induction units for natural gas boiler distribution
+BLRDUCT_NG2 Duct reheat for natural gas boiler distribution
+BLRRAD_NG2 Radiators for natural gas boiler distribution
+BLRRDFL_NG2 Radiant floor or ceiling panels for natural gas boiler distribution
+BLRWTLP_NG2 Water loop heat pump for natural gas boiler distribution
+BLROTD_NG2 Other type of natural gas boiler distribution
+BLRAIR_FK2 Central air handlers for fuel oil boiler distribution
+BLRFNCL_FK2 Fan coil or induction units for fuel oil boiler distribution
+BLRDUCT_FK2 Duct reheat for fuel oil boiler distribution
+BLRRAD_FK2 Radiators for fuel oil boiler distribution
+BLRRDFL_FK2 Radiant floor or ceiling panels for fuel oil boiler distribution
+BLRWTLP_FK2 Water loop heat pump for fuel oil boiler distribution
+BLROTD_FK2 Other type of fuel oil boiler distribution
+BLRAIR_PR2 Central air handlers for propane boiler distribution
+BLRFNCL_PR2 Fan coil or induction units for propane boiler distribution
+BLRDUCT_PR2 Duct reheat for propane boiler distribution
+BLRRAD_PR2 Radiators for propane boiler distribution
+BLRRDFL_PR2 Radiant floor or ceiling panels for propane boiler distribution
+BLRWTLP_PR2 Water loop heat pump for propane boiler distribution
+BLROTD_PR2 Other type of propane boiler distribution
+BLRAIR_CO2 Central air handlers for coal boiler distribution
+BLRFNCL_CO2 Fan coil or induction units for coal boiler distribution
+BLRDUCT_CO2 Duct reheat for coal boiler distribution
+BLRRAD_CO2 Radiators for coal boiler distribution
+BLRRDFL_CO2 Radiant floor or ceiling panels for coal boiler distribution
+BLRWTLP_CO2 Water loop heat pump for coal boiler distribution
+BLROTD_CO2 Other type of coal boiler distribution
+BLRAIR_OT2 Central air handlers for other source boiler distribution
+BLRFNCL_OT2 Fan coil or induction units for other source boiler distribution
+BLRDUCT_OT2 Duct reheat for other source boiler distribution
+BLRRAD_OT2 Radiators for other source boiler distribution
+BLRRDFL_OT2 Radiant floor or ceiling panels for other source boiler distribution
+BLRWTLP_OT2 Water loop heat pump for other source boiler distribution
+BLROTD_OT2 Other type of other source boiler distribution
+BLROTD Other type of boiler distribution
+BLRRDFL Radiant floor or ceiling panels for boiler distribution
+BLRWTLP Water loop heat pump for boiler distribution
+PKGHPH Heat pump in packaged unit
+HPHPTHP Heat pumps are PTHPs
+SPHTPTHP Space heaters are PTHPs
+FURNP_EL Pct heated by electric furnace
+PKGHP_EL Pct heated by electric packaged unit
+BOILP_EL Pct heated by electric boiler
+HTPHP_EL Pct heated by electric heat pump
+SLFCNP_EL Pct heated by electric space heater
+FIREPLP_EL Pct heated by electric fireplace
+REHEATP_EL Pct heated by electric duct reheat
+OTHTP_EL Pct heated by electric heating equipment
+FURNP_NG Pct heated by natural gas furnace
+PKGHP_NG Pct heated by natural gas packaged unit
+BOILP_NG Pct heated by natural gas boiler
+HTPHP_NG Pct heated by natural gas heat pump
+SLFCNP_NG Pct heated by natural gas space heater
+FIREPLP_NG Pct heated by natural gas fireplace
+OTHTP_NG Pct heated by other natural gas heating equipment
+FURNP_FK Pct heated by fuel oil furnace
+BOILP_FK Pct heated by fuel oil boiler
+SLFCNP_FK Pct heated by fuel oil space heater
+OTHTP_FK Pct heated by other fuel oil heating equipment
+FURNP_PR Pct heated by propane furnace
+PKGHP_PR Pct heated by propane packaged unit
+BOILP_PR Pct heated by propane boiler
+HTPHP_PR Pct heated by propane heat pump
+SLFCNP_PR Pct heated by propane space heater
+FIREPLP_PR Pct heated by propane fireplace
+OTHTP_PR Pct heated by propane heating equipment
+STHWP_ST Pct heated by district steam heating system
+STHWP_HW Pct heated by district hot water heating system
+FURNP_WO Pct heated by wood furnace
+SLFCNP_WO Pct heated by wood space heater
+FIREPLP_WO Pct heated by wood fireplace
+OTHTP_WO Pct heated by other wood heating equipment
+FURNP_CO Pct heated by coal furnace
+BOILP_CO Pct heated by coal boiler
+OTHTP_CO Pct heated by other coal heating equipment
+SOTHERMP_SO Pct heated by solar thermal heating
+FURNP_OT Pct heated by other source furnace
+PKGHP_OT Pct heated by other source packaged unit
+BOILP_OT Pct heated by other source boiler
+SLFCNP_OT Pct heated by other source space heater
+OTHTP_OT Pct heated by other source other heating equipment
+RCAC_EL Residential-type split system electric A/C
+PKGCL_EL Packaged electric A/C units (rooftop units)
+CHILLR_EL Central chillers powered by electricity
+HTPMPC_EL Heat pumps for A/C (electric)
+ACWNWL_EL Individual room or portable A/C (electric)
+EVAPCL_EL Swamp or evaporative A/C (electric)
+OTCLEQ_EL Other type of A/C powered by electricity
+HPCPTHP Heat pumps (for A/C) are PTHPs
+ACVRF VRF system
+RMACPTHP Individual A/Cs are PTHPs
+CHILLR_NG Central chillers fueled by natural gas
+OTCLEQ_NG Other type of A/C fueled by natural gas
+CHILLR_FK Central chillers fueled by fuel oil
+OTCLEQ_FK Other type of A/C fueled by fuel oil
+CHILLR_PR Central chillers fueled by propane
+OTCLEQ_PR Other type of A/C fueled by propane
+CHILLR_ST Central chillers fueled by district steam
+OTCLEQ_ST Other type of A/C fueled by district steam
+OTCLEQ_OT Other type of A/C powered by other source
+DIST_CW District chilled water system
+CWAIR Central air handlers for chilled water distribution
+CWFNCL Fan coil or induction units for chilled water distribution
+CWBEAM Chilled beam for chilled water distribution
+CWWTLP Water loop heat pump for chilled water distribution
+CWOTD Other type of chilled water distribution
+CHLWTLP Water loop heat pump for central chiller distribution
+CHLOTD Other type of central chiller distribution
+RCACP_EL Pct cooled by electric residential-type split system A/C
+PKGCP_EL Pct cooled by electric packaged A/C units
+CHILP_EL Pct cooled by electric central chillers
+HTPCP_EL Pct cooled by electric heat pumps
+ACWNWP_EL Pct cooled by electric individual A/C
+EVAPP_EL Pct cooled by electric swamp coolers
+OTCLP_EL Pct cooled by electric other type of A/C
+CHILP_NG Pct cooled by natural gas central chillers
+OTCLP_NG Pct cooled by natural gas other type of A/C
+CHILP_FK Pct cooled by fuel oil central chillers
+OTCLP_FK Pct cooled by fuel oil other type of A/C
+CHILP_PR Pct cooled by propane central chillers
+OTCLP_PR Pct cooled by propane other type of A/C
+CHILP_ST Pct cooled by district steam central chillers
+OTCLP_ST Pct cooled by district steam other type of A/C
+CHWTP_CW Pct cooled by district chilled water system
+OTCLP_OT Pct cooled by other source A/C equipment
+EMCSHT BAS controls heating
+EMCSCL BAS controls A/C
+SMRTTHRM Smart thermostats
+VAV Variable air volume (VAV) system
+DOAS Dedicated outside air system (DOAS)
+DCV Demand controlled ventilation (DCV)
+OTGENTECH Other type of generation technology
+GENGT1MW 1MW generator capacity
+SNACKSF Snack bar square footage
+FASTFDSF Fast food square footage
+CAFSF Cafeteria square footage
+FDPREPSF Commercial kitchen square footage
+OUTHOSPPCT Percent of outpatient space in hospital
+LAPTOP Laptops
+TABLET Tablets
+TABCHRG Tablets charged in building
+TABLETN Number of tablets
+SRVUNIT Server units
+SRVRCLST Server closet
+LGOFFDEV Large floor-standing office devices
+SMOFFDEV Smaller desktop office devices
+LGOFFDEVN Number of large office devices
+SMOFFDEVN Number of small office devices
+WBOARDSN Number of interactive whiteboards
+ATMN Number of ATMs
+LTZHRP Percent lit no hours
+LZHRPC Lit no hours category
+LIT Lighting used in building
+PKLTINOUT Indoor or outdoor lighted parking
+PKLTN Vehicle parking capacity
+
