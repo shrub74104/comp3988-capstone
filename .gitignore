@@ -48,3 +48,5 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Bug when pulling on sourcetree 
+*.Zone.Identifier
