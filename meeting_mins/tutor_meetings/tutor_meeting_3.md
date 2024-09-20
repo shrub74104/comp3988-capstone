@@ -1,33 +1,41 @@
 # Meeting Minutes
 
-### Subject
-### Date: 30/8
-### Time: 10am
-### Location: ABS
-### Mode: In person
-### Facilitator: N/A
-### Prepared by: N/A
-### Attendees:
+## Subject: Tutor meeting 2
+## Date: 23/8/24
+## Time: 10:30am
+## Location: ABS3080
+## Facilitator: N/A
+## Prepared by: N/A
+## Mode: In person
+## Attendees:
+- Max
+- Martin 
+- Zac
+- Sam
 - Yichao
-- Everyone
 
-### Agenda:
-1. Discussion of group progress
-2. Tutor showcases example report
+## Agenda:
+1. Update on progress
+2. Datasets
 
-### Meeting Notes:
+## Meeting Notes:
 
-#### 1. Progress
-- **Discussion:** Still struggling with direction for innovative contribution to research field.
-- **Decisions:** Suggestion that we just need to choose something.
-- **Action Items:** N/A
+### 1. Update on progress
+- **Discussion:** We need to find a suitable dataset that we can use. Any public dataset is recommended since if we need to request permission it may take too long to get a response. Websites like kaggle are good for finding public datasets.
+- **Decisions:** Each member will find a dataset for the next group meeting.
+- **Action Items:** Check in with tutor for more progress next week.
 
-#### 2. Showcase example report
-- **Discussion:** Tutor showed us an example of a report from last year to give some guidance for structuring the report. Especially since many of the criteria apply differently for our project.
-- **Decisions:** Some of the coverage tests criteria aren;t applicable for our project.
+### 2. Datasets
+- **Discussion:** Need to find an innovative method. Finding a research gap will likely be **very** hard so we instead need to find an innovative application of either machine learning or AI. 
+- **Decisions:** Machine learning methods like SVM, RF, and even kNN will be good enough for so long as we are able to find an innovative application.
+- **Action Items:** None.
 
-### Next Meeting:
-- **Date:** 6/9
-- **Time:** 11am
-- **Location:** ABS
+
+## Next Meeting:
+- **Date:** 23/8/24
+- **Time:** ~10:30am
+- **Location:** ABS3080
+
+## Notes Prepared By:
+- Max
 
