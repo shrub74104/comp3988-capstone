@@ -24,6 +24,7 @@
 #### 2. Allocation of tasks
 - **Discussion:** Re-allocated tasks to improve workload distribution and increase group productivity.
 - **Action Items:** 
+
 | Sam | Martin | Max | Zac |
 | ---- | ----- | ----- | ----- |
 | Model development | Website development | Dataset cleaning | |
