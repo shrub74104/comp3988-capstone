@@ -1,0 +1,46 @@
+/* General body settings */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* Ensure the body takes up full height */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensure full viewport height */
+}
+
+/* Flex-grow on main content so footer is pushed to the bottom */
+main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Ensure main content grows to take available space */
+.container {
+    flex: 1;
+}
+
+
+/* Footer styling */
+footer {
+    background-color: rgb(86, 86, 86); /* Light gray background */
+    color: rgb(255, 255, 255); /* Darker text color for contrast */
+    text-align: center;
+    bottom: 0;
+    position: relative;
+    padding: 10px 0;
+    width: 100%;
+}
+
+/* Links in the footer */
+footer a {
+    margin: 0 15px; /* Space between links */
+    color: rgb(190, 190, 190);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

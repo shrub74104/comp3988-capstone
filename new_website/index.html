@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Home Energy Consumption Prediction</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Personal style sheet-->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Include the navbar -->
+    <div id="navbar"></div>
+    
+
+    <div class="container">
+        <h1 class="my-4">Predict Your Home Energy Consumption!</h1>
+
+        <!-- Prediction Mode -->
+        <div class="btn-group mb-3" role="group" aria-label="Prediction Mode">
+            <button type="button" id="simpleButton" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Simple prediction based on basic parameters." onclick="toggleAdvanced(false)">Simple</button>
+            <button type="button" id="advancedButton" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="Advanced prediction with more parameters for greater accuracy." onclick="toggleAdvanced(true)">Advanced</button>
+        </div>
+
+        <form id="energyForm">
+            <!-- Simple Parameters -->
+            <div id="simpleFields">
+                <div class="mb-3">
+                    <label for="houseSize" class="form-label">House Size (sq ft)</label>
+                    <input type="number" class="form-control" id="houseSize" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="numPeople" class="form-label">Number of People</label>
+                    <input type="number" class="form-control" id="numPeople" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="numRooms" class="form-label">Number of Rooms</label>
+                    <input type="number" class="form-control" id="numRooms" required>
+                </div>
+            </div>
+
+            <!-- Advanced Parameters (Initially Hidden) -->
+            <div id="advancedFields" style="display: none;">
+                <div class="mb-3">
+                    <label for="heatingSystem" class="form-label">Primary Heating System</label>
+                    <select class="form-select" id="heatingSystem">
+                        <option value="electric">Electric</option>
+                        <option value="gas">Gas</option>
+                        <option value="wood">Wood</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="acUsage" class="form-label">Air Conditioning Usage</label>
+                    <select class="form-select" id="acUsage">
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="workFromHome" class="form-label">Work From Home Hours Per Week</label>
+                    <input type="number" class="form-control" id="workFromHome">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Predict Energy Consumption</button>
+        </form>
+
+        <div id="result" class="mt-4"></div>
+    </div>
+
+    <!-- Disclaimer Section -->
+    <footer class="bg-light text-center text-lg-start mt-5">
+        <div class="text-center p-3" style="background-color: rgba(31, 98, 221, 0.98);">
+            <p class="mb-1"><strong>Disclaimer:</strong> This is a non-profit project aimed at promoting awareness and research in energy consumption prediction.</p>
+            <p class="mb-1">The information and tools provided on this website are for educational purposes only and should not be used for commercial gain.</p>
+            <p class="mb-1">All donations go directly towards maintaining and improving the project. We do not generate any personal or commercial profit from this work.</p>
+        </div>
+    </footer>
+
+    <!-- Include the footer -->
+    <div id="footer"></div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+
+    <!-- Initialize tooltips -->
+    <script>
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+
+</body>
+</html>
