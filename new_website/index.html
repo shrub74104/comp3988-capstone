@@ -30,17 +30,17 @@
             <div id="simpleFields">
                 <div class="mb-3">
                     <label for="houseSize" class="form-label">House Size (sq ft)</label>
-                    <input type="number" class="form-control" id="houseSize" required>
+                    <input type="number" class="form-control" id="houseSize" required min="1">
                 </div>
 
                 <div class="mb-3">
                     <label for="numPeople" class="form-label">Number of People</label>
-                    <input type="number" class="form-control" id="numPeople" required>
+                    <input type="number" class="form-control" id="numPeople" required min="1">
                 </div>
 
                 <div class="mb-3">
                     <label for="numRooms" class="form-label">Number of Rooms</label>
-                    <input type="number" class="form-control" id="numRooms" required>
+                    <input type="number" class="form-control" id="numRooms" required min="1">
                 </div>
             </div>
 
@@ -68,7 +68,7 @@
 
                 <div class="mb-3">
                     <label for="workFromHome" class="form-label">Work From Home Hours Per Week</label>
-                    <input type="number" class="form-control" id="workFromHome">
+                    <input type="number" class="form-control" id="workFromHome" min="0" max="168">
                 </div>
             </div>
 
