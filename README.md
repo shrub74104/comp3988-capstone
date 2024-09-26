@@ -4,28 +4,9 @@ This paper aims to analyze methods for utilizing survey data to develop robust b
 
 To achieve this, we begin by cleaning datasets such as CBECS, RECS, and RSBA, training base models on each. We then merge and augment the datasets using common features, train models on the merged data, and apply a vectorizer to the uncommon features to assess performance improvements. The results will allow us to draw conclusions about the best methods and provide recommendations. Additionally, to demonstrate the practical value of our research, we plan to develop a website for survey-based energy prediction.
 
-### What is this repository for? ###
-
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
-
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+## Running the website ##
+You can run a HTTP server on localhost by doing the following (based on [this stack overflow post](https://stackoverflow.com/questions/38497334/how-to-run-html-file-on-localhost)):
+1. Download and install [Node.js](https://nodejs.org/en)
+1. In the console, run `npm install http-server -g`
+1. Run `http-server` from the new_website folder
+1. Open [localhost:8080](http://localhost:8080) in your browser
