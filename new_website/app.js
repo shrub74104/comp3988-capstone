@@ -40,10 +40,7 @@ function toggleAdvanced(isAdvanced) {
     }
 }
 
-// Handle form submission
-document.getElementById('energyForm').addEventListener('submit', function (event) {
-    event.preventDefault();
-    
+function update_output() {
     // Get user input
     const houseSize = document.getElementById('houseSize').value;
     const numPeople = document.getElementById('numPeople').value;
@@ -62,6 +59,19 @@ document.getElementById('energyForm').addEventListener('submit', function (event
                                 (workFromHome * 0.1);
     }
 
+    // Display energy consumption
     document.getElementById('result').innerHTML = `<h3>Predicted Energy Consumption: ${predictedConsumption.toFixed(2)} kWh</h3>`;
+}
+
+// Handle form submission
+document.getElementById('energyForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    document.getElementById('energyForm').addEventListener('change', function (event) {
+        event.preventDefault();
+        update_output();
+    });
+    
+    update_output();
 });
 
