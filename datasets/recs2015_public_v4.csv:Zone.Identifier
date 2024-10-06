@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://www.eia.gov/consumption/residential/data/2015/index.php?view=microdata
+HostUrl=https://www.eia.gov/consumption/residential/data/2015/csv/recs2015_public_v4.csv
