@@ -49,4 +49,4 @@ Thumbs.db
 *.wmv
 
 # Bug when pulling on sourcetree 
-*.Zone.Identifier
+*:Zone.Identifier
