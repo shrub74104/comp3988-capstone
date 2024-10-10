@@ -1,0 +1,1 @@
+Because of Mid-semester Break, again we did not have a client meeting, but the group kept working on our deliverables.
