@@ -3,7 +3,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 import tensorflow as tf
 from tensorflow.keras import Model, regularizers, models, layers
-from tensorflow.keras.layers import Dense, Input, Flatten, MultiHeadAttention, LayerNormalization, Reshape, Dropout, Embedding, LSTM, Concatenate, GlobalAveragePooling1D, Layer
+from tensorflow.keras.layers import Dense, Input, Flatten, MultiHeadAttention, LayerNormalization, Reshape, Dropout, Embedding, LSTM, Concatenate, GlobalAveragePooling1D, Layer, Activation
 import tensorflow.keras.backend as K
 from tensorflow.keras.losses import CategoricalCrossentropy
 from tensorflow.keras.optimizers import Adam
@@ -51,8 +51,6 @@ def build_transformer_model(input_dim, out_shape, d_model, num_heads, ff_dim, nu
 
     # Global average pooling
     x = layers.GlobalAveragePooling1D()(x)
-
-    # Output layer: predicting a single number
     outputs = layers.Dense(out_shape)(x)
 
     model = models.Model(inputs=inputs, outputs=outputs)
@@ -60,57 +58,38 @@ def build_transformer_model(input_dim, out_shape, d_model, num_heads, ff_dim, nu
 
 
 def transformer(in_shape, out_shape):
-    model = build_transformer_model(input_dim=in_shape, out_shape=out_shape, d_model=256, num_heads=16, ff_dim=512, num_layers=4)
+    model = build_transformer_model(input_dim=in_shape, out_shape=out_shape, d_model=512, num_heads=16, ff_dim=512, num_layers=4)
     model.compile(optimizer=Adam(learning_rate=1e-5), loss='mse', metrics=['mae', r_squared])
     return model
 
 def linear(in_shape, out_shape):
     input_layer = Input(shape=(in_shape,))
-    dim = 128
-    x = Dense(4*dim, activation='relu', kernel_regularizer=regularizers.l2(1e-4))(input_layer)  # Reduced units
+    dim = 512
+    x = Dense(8 * dim)(input_layer)  # Reduced units, no regularization
     x = BatchNormalization()(x)
-    x = Dropout(0.3)(x)
-    x = Dense(2*dim, activation='relu', kernel_regularizer=regularizers.l2(1e-4))(x)  # Reduced units
+    x = Activation('relu')(x)  # Activation after batch norm
+    x = Dropout(0.1)(x)
+
+    x = Dense(4 * dim)(x)  # Reduced units, no regularization
     x = BatchNormalization()(x)
-    x = Dropout(0.3)(x)
+    x = Activation('relu')(x)  # Activation after batch norm
+    x = Dropout(0.1)(x)
+
+    x = Dense(2 * dim)(x)  # Reduced units, no regularization
+    x = BatchNormalization()(x)
+    x = Activation('relu')(x)  # Activation after batch norm
+    x = Dropout(0.1)(x)
+
+    x = Dense(dim)(x)  # Reduced units, no regularization
+    x = BatchNormalization()(x)
+    x = Activation('relu')(x)  # Activation after batch norm
+    x = Dropout(0.1)(x)
 
     output_layer = Dense(out_shape, activation='linear')(x)
 
     model = Model(inputs=input_layer, outputs=output_layer)
     model.compile(optimizer=Adam(learning_rate=1e-4), loss='mse', metrics=['mae', r_squared])
 
-    return model
-
-def concat(num_in, max_sequence_length, out_shape):
-    vocab_size = 10000  # Vocabulary size for the text data
-    embedding_dim = 50  # Embedding dimensions for text data
-
-    # Numerical input branch
-    numerical_input = Input(shape=(num_in,), name='numerical_input')
-    numerical_dense = Dense(1024, activation='relu')(numerical_input)
-    numerical_dense = BatchNormalization()(numerical_dense)
-
-    # Text input branch
-    text_input = Input(shape=(max_sequence_length,), name='text_input')
-
-    # Embedding layer with input_length
-    embedding_layer = Embedding(input_dim=vocab_size, output_dim=embedding_dim)(text_input)
-
-    lstm_out = LSTM(1024)(embedding_layer)
-
-    # Concatenate numerical and text branches
-    combined = Concatenate()([numerical_dense, lstm_out])
-
-    # Dense layers after concatenation
-    combined_dense = Dense(1024, activation='relu')(combined)
-    combined_dense = BatchNormalization()(combined_dense)
-    output = Dense(out_shape, activation='linear')(combined_dense)  # Adjust activation for the task (e.g., regression or classification)
-
-    # Model
-    model = Model(inputs=[numerical_input, text_input], outputs=output)
-    model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['mae', r_squared])
-
-    model.summary()
     return model
 
 class LearningRecorder(tf.keras.callbacks.Callback):
