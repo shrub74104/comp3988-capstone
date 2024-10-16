@@ -47,20 +47,22 @@ function update_output() {
     const numRooms = document.getElementById('numRooms').value;
     const heatingSystem = document.getElementById('heatingSystem') ? document.getElementById('heatingSystem').value : null;
     const acUsage = document.getElementById('acUsage') ? document.getElementById('acUsage').value : null;
-    const workFromHome = document.getElementById('workFromHome') ? document.getElementById('workFromHome').value : null;
+    const workFromHome = document.getElementById('workFromHome') ? document.getElementById('workFromHome').value : 0;
 
-    // Calculate predicted energy consumption
-    let predictedConsumption = (houseSize * 0.5) + (numPeople * 1.2) + (numRooms * 2);
-
-    // Include advanced parameters if available
-    if (heatingSystem && acUsage) {
-        predictedConsumption += (heatingSystem === 'electric' ? 100 : 50) + 
-                                (acUsage === 'high' ? 200 : acUsage === 'medium' ? 150 : 50) + 
-                                (workFromHome * 0.1);
-    }
+    fetch('http://127.0.0.1:5000/api/data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json'},
+        body: JSON.stringify({ houseSize: houseSize, numPeople: numPeople, numRooms: numRooms, heatingSystem: heatingSystem, acUsage: acUsage, workFromHome: workFromHome })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        document.getElementById('result').innerHTML = `<h3>Predicted Energy Consumption: ${data.data} kWh</h3>`;
+    })
+    .catch(error => console.error('Error:', error));
 
     // Display energy consumption
-    document.getElementById('result').innerHTML = `<h3>Predicted Energy Consumption: ${predictedConsumption.toFixed(2)} kWh</h3>`;
+    
 }
 
 // Handle form submission
