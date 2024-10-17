@@ -17,3 +17,5 @@ Then run the app:
 ```shell
 python backend.py
 ```
+
+In your browser, you can then go to http://localhost:5000 to view the site.
