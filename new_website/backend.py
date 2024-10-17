@@ -7,6 +7,9 @@ CORS(app, origins=['http://localhost:5000'])
 
 @app.route('/api/data', methods=['POST'])
 def handle_data():
+    #CODE FOR MODEL CALCULATION
+
+    #data is dictionary of inputs. All keys/values are string.
     data = request.json
     print(data)
 
@@ -19,6 +22,7 @@ def handle_data():
                                 (200 if data["acUsage"] == 'high' else 150 if data["acUsage"] == 'medium' else 50) + \
                                 (workFromHomeHours * 0.1)
         
+    #predictedConsumption is the output value of the website
     return jsonify({'status': 'success', 'data': predictedConsumption})
 
 @app.route("/", methods=["GET"])
