@@ -1,8 +1,8 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify,render_template, url_for, redirect
 from flask_cors import CORS
 
 app = Flask(__name__)
-CORS(app, origins=['http://localhost:8080'])
+CORS(app, origins=['http://localhost:5000'])
 
 
 @app.route('/api/data', methods=['POST'])
@@ -20,6 +20,35 @@ def handle_data():
                                 (workFromHomeHours * 0.1)
         
     return jsonify({'status': 'success', 'data': predictedConsumption})
+
+@app.route("/", methods=["GET"])
+def home_page():
+    return render_template("index.html")
+
+@app.route("/about")
+def about_page():
+    return render_template("about.html")
+
+@app.route("/donate")
+def donate_page():
+    return render_template("donate.html")
+
+@app.route("/faq")
+def faq_page():
+    return render_template("faq.html")
+
+@app.route("/legal")
+def legal_page():
+    return render_template("legal.html")
+
+@app.route("/file/<name>")
+def get_file(name):
+    return redirect(url_for("static",filename=name))
+
+@app.route("/index")
+def index_page():
+    return redirect(url_for("home_page"))
+
 
 if __name__ == '__main__':
     app.run(debug=True)
