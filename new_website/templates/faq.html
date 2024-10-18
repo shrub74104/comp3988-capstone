@@ -7,34 +7,228 @@
     <title>FAQ | Energy Prediction</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Personal style sheet-->
-    <link rel="stylesheet" href="file/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='file/style.css') }}">
+    <style>
+        /* Ensure footer stays at the bottom */
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .faq-page {
+            background-size: cover;
+            background-position: center;
+            flex-grow: 1; /* Ensures content grows to push the footer down */
+        }
+
+        .faq-container {
+            background-color: rgba(0, 0, 0, 0.7); /* Dark overlay to make text readable */
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 50px auto;
+            color: white;
+        }
+
+        .faq-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .faq-question {
+            cursor: pointer;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .faq-question h2 {
+            margin: 0;
+        }
+
+        /* FAQ Answer Hidden by Default */
+        .faq-answer {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Add padding between the title and the first FAQ */
+        h1 {
+            padding-bottom: 50px; /* Add more space below the title */
+        }
+    </style>
 </head>
 
 <body>
     <!-- Include the navbar -->
     <div id="navbar"></div>
 
-    <div class="container">
-        <h1 class="my-4">Frequently Asked Questions</h1>
-        <p><strong>1. How does the energy prediction tool work?</strong></p>
-        <p>We use a combination of survey data and AI models to estimate your energy consumption. The tool considers various factors such as house size, the number of occupants, and your heating system.</p>
+    <div class="faq-page" style="background-image: url('static/images/single_house_nature.jpg');">
+        <div class="faq-container">
+            <h1>Frequently Asked Questions</h1>
 
-        <p><strong>2. Is this tool free to use?</strong></p>
-        <p>Yes, this tool is completely free to use.</p>
+            <table class="faq-table">
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer1')">
+                        <h2>What is the purpose of this website?</h2>
+                    </td>
+                </tr>
+                <tr id="answer1" class="faq-answer">
+                    <td>
+                        <p>This website is designed to help users predict energy consumption for their homes using AI models based on building parameters.</p>
+                    </td>
+                </tr>
 
-        <p><strong>3. Can I use this tool for commercial buildings?</strong></p>
-        <p>This version of the tool is optimized for residential buildings, so expect a bigger error margin.
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer2')">
+                        <h2>How do I save building presets?</h2>
+                    </td>
+                </tr>
+                <tr id="answer2" class="faq-answer">
+                    <td>
+                        <p>You can input your building parameters, predict energy consumption, and then click "Save Preset" to store the data. You can load saved presets later for comparison.</p>
+                    </td>
+                </tr>
 
-        <p><strong>4. How can I support this project?</strong></p>
-        <p>We welcome donations of any kind, please refer to our Donations page.
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer3')">
+                        <h2>Can I compare different building types?</h2>
+                    </td>
+                </tr>
+                <tr id="answer3" class="faq-answer">
+                    <td>
+                        <p>Yes, you can save multiple building configurations and compare their energy consumption estimates using our built-in comparison feature.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer4')">
+                        <h2>How does the AI predict energy consumption?</h2>
+                    </td>
+                </tr>
+                <tr id="answer4" class="faq-answer">
+                    <td>
+                        <p>The AI uses building data input by the user and applies machine learning models trained on real-world building datasets to predict energy usage.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer5')">
+                        <h2>What input parameters are required?</h2>
+                    </td>
+                </tr>
+                <tr id="answer5" class="faq-answer">
+                    <td>
+                        <p>Basic parameters include house size, number of occupants, and number of rooms. Advanced settings allow for input of heating systems, air conditioning usage, and more.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer6')">
+                        <h2>Is the website free to use?</h2>
+                    </td>
+                </tr>
+                <tr id="answer6" class="faq-answer">
+                    <td>
+                        <p>Yes, the website is free for users to access and utilize for energy predictions.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer7')">
+                        <h2>Can I export my energy predictions?</h2>
+                    </td>
+                </tr>
+                <tr id="answer7" class="faq-answer">
+                    <td>
+                        <p>Currently, exporting predictions is not supported, but you can save presets for future reference and comparisons.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer8')">
+                        <h2>How accurate are the predictions?</h2>
+                    </td>
+                </tr>
+                <tr id="answer8" class="faq-answer">
+                    <td>
+                        <p>While predictions are based on trained models, actual results may vary depending on real-world factors that are not captured in the input data.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer9')">
+                        <h2>What types of buildings are supported?</h2>
+                    </td>
+                </tr>
+                <tr id="answer9" class="faq-answer">
+                    <td>
+                        <p>The platform supports residential buildings including houses, apartments, and other similar structures. Future versions may support commercial buildings.</p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer10')">
+                        <h2>Who can benefit from using this website?</h2>
+                    </td>
+                </tr>
+                <tr id="answer10" class="faq-answer">
+                    <td>
+                        <p>Homeowners, architects, and energy consultants can all benefit from using this website to make informed decisions about building energy consumption.</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
     </div>
 
-    <!-- Include the footer -->
-    <div id="footer"></div>
-    
+    <script>
+        let openAnswerId = null;  // Keep track of the currently opened answer
+
+        function toggleAnswer(answerId) {
+            const currentAnswer = document.getElementById(answerId);
+
+            // If the clicked answer is already open, close it
+            if (openAnswerId === answerId) {
+                currentAnswer.style.display = 'none';
+                openAnswerId = null;
+            } else {
+                // Close the previously opened answer
+                if (openAnswerId) {
+                    document.getElementById(openAnswerId).style.display = 'none';
+                }
+
+                // Show the clicked answer
+                currentAnswer.style.display = 'table-row';
+                openAnswerId = answerId;
+            }
+        }
+    </script>
+
+    <!-- Footer at the bottom -->
+    <footer>
+        <p>&copy; 2024 Home Energy Prediction Platform. All rights reserved.</p>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JavaScript -->
-    <script src="file/app.js"></script>
+    <script src="{{ url_for('static', filename='file/app.js') }}"></script>
 
 </body>
+
 </html>

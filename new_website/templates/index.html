@@ -4,88 +4,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Home Energy Consumption Prediction</title>
+    <title>Home Energy Prediction Platform</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Personal style sheet-->
-    <link rel="stylesheet" href="file/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='file/style.css') }}">
 </head>
 
 <body>
     <!-- Include the navbar -->
     <div id="navbar"></div>
+
+    <!-- Main section with background image and gray background -->
+    <div class="hero-section" style="background-image: url('{{ url_for('static', filename='/images/houses_on_hill.jpg') }}'); background-size: cover; background-position: center; height: 100vh; padding: 100px 0; display: flex; align-items: center; justify-content: center;">
+        <div class="hero-content">
+            <h1>Welcome to Our Home Energy Prediction Platform</h1>
+            <p>Discover how AI can predict your building's energy consumption.</p>
+            <a href="{{ url_for('about_page') }}" class="btn btn-primary">Learn More</a>
+        </div>
+    </div>
+    
+    
+    <div class="gray-background">
+        <div class="container">
+            <h1 class="my-4">Predict Your Home Energy Consumption!</h1>
+    
+            <!-- Prediction Mode -->
+            <div class="btn-group mb-3" role="group" aria-label="Prediction Mode">
+                <button type="button" id="simpleButton" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Simple prediction based on basic parameters." onclick="toggleAdvanced(false)">Simple</button>
+                <button type="button" id="advancedButton" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="Advanced prediction with more parameters for greater accuracy." onclick="toggleAdvanced(true)">Advanced</button>
+            </div>
+    
+            <form id="energyForm">
+                <!-- Simple Parameters -->
+                <div id="simpleFields">
+                    <div class="mb-3">
+                        <label for="houseSize" class="form-label">House Size (sq ft)</label>
+                        <input type="number" class="form-control" id="houseSize" required min="1">
+                    </div>
+    
+                    <div class="mb-3">
+                        <label for="numPeople" class="form-label">Number of People</label>
+                        <input type="number" class="form-control" id="numPeople" required min="1">
+                    </div>
+    
+                    <div class="mb-3">
+                        <label for="numRooms" class="form-label">Number of Rooms</label>
+                        <input type="number" class="form-control" id="numRooms" required min="1">
+                    </div>
+                </div>
+    
+                <!-- Advanced Parameters (Initially Hidden) -->
+                <div id="advancedFields" style="display: none;">
+                    <div class="mb-3">
+                        <label for="heatingSystem" class="form-label">Primary Heating System</label>
+                        <select class="form-select" id="heatingSystem">
+                            <option value="electric">Electric</option>
+                            <option value="gas">Gas</option>
+                            <option value="wood">Wood</option>
+                            <option value="none">None</option>
+                        </select>
+                    </div>
+    
+                    <div class="mb-3">
+                        <label for="acUsage" class="form-label">Air Conditioning Usage</label>
+                        <select class="form-select" id="acUsage">
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                            <option value="none">None</option>
+                        </select>
+                    </div>
+    
+                    <div class="mb-3">
+                        <label for="workFromHome" class="form-label">Work From Home Hours Per Week</label>
+                        <input type="number" class="form-control" id="workFromHome" min="0" max="168">
+                    </div>
+                </div>
+    
+    
+                <!-- Buttons -->
+                <button type="submit" class="btn btn-primary">Predict Energy Consumption</button>
+                <button type="button" id="clearAllButton" class="btn btn-secondary">Clear All</button>
+    
+                <!-- Display Prediction Result-->
+                <div id="result" class="mt-3 p-2"></div> <!-- This is where the energy prediction is displayed -->
+    
+    
+                <!-- Preset Section -->
+                <div class="preset-box mt-4 p-3">
+                    <h4>Manage Your Building Presets</h4>
+    
+                    <div class="my-3">
+                        <label for="presetName" class="form-label">Preset Name:</label>
+                        <input type="text" id="presetName" class="form-control form-control-sm" placeholder="Enter preset name" style="width: 200px;">
+                    </div>
+    
+                    <button type="button" id="savePresetButton" class="btn btn-success btn-sm">Save Preset</button>
+    
+                    <div class="my-3">
+                        <label for="presetSelect" class="form-label">Load Preset:</label>
+                        <select id="presetSelect" class="form-select form-select-sm" style="width: 200px;">
+                            <option value="">Select a preset</option>
+                        </select>
+    
+                    </div>
+    
+    
+                    <div class="mt-4">
+                        <h4>Preset Summary</h4>
+                        <table class="table table-bordered" id="presetSummaryTable">
+                            <thead>
+                                <tr>
+                                    <th>Preset Name</th>
+                                    <th>Predicted Energy Consumption (kWh)</th>
+                                    <th>Actions</th> <!-- New column for edit action -->
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+    
+    
+                    <div class="mt-2">
+                        <button type="button" id="deleteAllPresetsButton" class="btn btn-danger btn-sm">Delete All Presets</button>
+                    </div>
+                    
+                    
+    
+                    <!-- Include Chart.js -->
+                    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+                    <!-- Bar Chart Canvas -->
+                    <div class="mt-4">
+                        <h4>Energy Consumption Comparison</h4>
+                        <canvas id="energyBarChart"></canvas>
+                    </div>
+    
+                </div>
+            
+
+                <!-- Disclaimer Section -->
+                <footer class="bg-light text-center text-lg-start mt-5">
+                    <div class="text-center p-3" style="background-color: rgba(31, 98, 221, 0.98);">
+                        <p class="mb-1"><strong>Disclaimer:</strong> This is a non-profit project aimed at promoting awareness and research in energy consumption prediction.</p>
+                        <p class="mb-1">The information and tools provided on this website are for educational purposes only and should not be used for commercial gain.</p>
+                        <p class="mb-1">All donations go directly towards maintaining and improving the project. We do not generate any personal or commercial profit from this work.</p>
+                    </div>
+                </footer>
+            </form>
+        </div> 
+    </div>
     
 
-    <div class="container">
-        <h1 class="my-4">Predict Your Home Energy Consumption!</h1>
-
-        <!-- Prediction Mode -->
-        <div class="btn-group mb-3" role="group" aria-label="Prediction Mode">
-            <button type="button" id="simpleButton" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Simple prediction based on basic parameters." onclick="toggleAdvanced(false)">Simple</button>
-            <button type="button" id="advancedButton" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="Advanced prediction with more parameters for greater accuracy." onclick="toggleAdvanced(true)">Advanced</button>
-        </div>
-
-        <form id="energyForm">
-            <!-- Simple Parameters -->
-            <div id="simpleFields">
-                <div class="mb-3">
-                    <label for="houseSize" class="form-label">House Size (sq ft)</label>
-                    <input type="number" class="form-control" id="houseSize" required min="1">
-                </div>
-
-                <div class="mb-3">
-                    <label for="numPeople" class="form-label">Number of People</label>
-                    <input type="number" class="form-control" id="numPeople" required min="1">
-                </div>
-
-                <div class="mb-3">
-                    <label for="numRooms" class="form-label">Number of Rooms</label>
-                    <input type="number" class="form-control" id="numRooms" required min="1">
-                </div>
-            </div>
-
-            <!-- Advanced Parameters (Initially Hidden) -->
-            <div id="advancedFields" style="display: none;">
-                <div class="mb-3">
-                    <label for="heatingSystem" class="form-label">Primary Heating System</label>
-                    <select class="form-select" id="heatingSystem">
-                        <option value="electric">Electric</option>
-                        <option value="gas">Gas</option>
-                        <option value="wood">Wood</option>
-                        <option value="none">None</option>
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label for="acUsage" class="form-label">Air Conditioning Usage</label>
-                    <select class="form-select" id="acUsage">
-                        <option value="high">High</option>
-                        <option value="medium">Medium</option>
-                        <option value="low">Low</option>
-                        <option value="none">None</option>
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label for="workFromHome" class="form-label">Work From Home Hours Per Week</label>
-                    <input type="number" class="form-control" id="workFromHome" min="0" max="168">
-                </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Predict Energy Consumption</button>
-        </form>
-
-        <div id="result" class="mt-4"></div>
-    </div>
-
-    <!-- Disclaimer Section -->
-    <footer class="bg-light text-center text-lg-start mt-5">
-        <div class="text-center p-3" style="background-color: rgba(31, 98, 221, 0.98);">
-            <p class="mb-1"><strong>Disclaimer:</strong> This is a non-profit project aimed at promoting awareness and research in energy consumption prediction.</p>
-            <p class="mb-1">The information and tools provided on this website are for educational purposes only and should not be used for commercial gain.</p>
-            <p class="mb-1">All donations go directly towards maintaining and improving the project. We do not generate any personal or commercial profit from this work.</p>
-        </div>
-    </footer>
+    
 
     <!-- Include the footer -->
     <div id="footer"></div>
@@ -94,7 +166,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Custom JavaScript -->
-    <script src="file/app.js"></script>
+    <script src="{{ url_for('static', filename='file/app.js') }}"></script>
+
 
     <!-- Initialize tooltips -->
     <script>
