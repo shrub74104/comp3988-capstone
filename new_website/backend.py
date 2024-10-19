@@ -4,26 +4,30 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app, origins=['http://localhost:5000'])
 
+@app.route('/api/predict/residential', methods=['POST'])
+def predict_residential():
+    data = request.get_json()
+    house_size = int(data.get('houseSize', 0))
+    num_people = int(data.get('numPeople', 0))
+    year_built = int(data.get('yearBuilt', 0))
 
-@app.route('/api/data', methods=['POST'])
-def handle_data():
-    #CODE FOR MODEL CALCULATION
+    # Perform your prediction logic here
+    predicted_energy = (house_size * 0.5) + (num_people * 1.2) + ((2023 - year_built) * 0.3)
 
-    #data is dictionary of inputs. All keys/values are string.
-    data = request.json
-    print(data)
+    return jsonify({'predictedEnergy': predicted_energy})
 
-    predictedConsumption = (int(data["houseSize"]) * 0.5) + (int(data["numPeople"]) * 1.2) + (int(data["numRooms"]) * 2)
+@app.route('/api/predict/commercial', methods=['POST'])
+def predict_commercial():
+    data = request.get_json()
+    freestn = int(data.get('freestn', 0))
+    sqft = int(data.get('sqft', 0))
+    nfloor = int(data.get('nfloor', 0))
 
-    # Include advanced parameters if available
-    workFromHomeHours = 0 if data["workFromHome"] == "" else int(data["workFromHome"])
-    if data["heatingSystem"] and data["acUsage"]:
-        predictedConsumption += (100 if data["heatingSystem"] == 'electric' else 50) + \
-                                (200 if data["acUsage"] == 'high' else 150 if data["acUsage"] == 'medium' else 50) + \
-                                (workFromHomeHours * 0.1)
-        
-    #predictedConsumption is the output value of the website
-    return jsonify({'status': 'success', 'data': predictedConsumption})
+    # Perform your prediction logic here
+    predicted_energy = (sqft * 0.2) + (nfloor * 5) + (freestn * 100)
+
+    return jsonify({'predictedEnergy': predicted_energy})
+
 
 @app.route("/", methods=["GET"])
 def home_page():

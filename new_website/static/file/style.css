@@ -169,6 +169,7 @@ footer a:hover {
     justify-content: center;
     color: white;
     text-align: center;
+    transition: background-image 0.3s ease-in-out; /* Add fade transition */
 }
 
 .hero-content {
@@ -203,4 +204,15 @@ footer a:hover {
 .gray-background {
     background-color: #cbcbcb; /* Light gray background */
     padding: 50px 0;
+}
+
+
+/* Ensure proper spacing between the residential and commercial fields */
+#residentialFields, #commercialFields {
+    margin-bottom: 20px;
+}
+
+/* Add necessary styling for hidden fields */
+#commercialFields {
+    display: none; /* Initially hidden */
 }
