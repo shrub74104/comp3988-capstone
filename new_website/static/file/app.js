@@ -112,6 +112,22 @@ function updateCommercialOutput() {
     const freestn = document.getElementById('freestnCommercial').value;
     const sqft = document.getElementById('sqftCommercial').value;
     const nfloor = document.getElementById('nfloorCommercial').value;
+    const cendiv = document.getElementById('cendivCommercial').value;
+    const pba = document.getElementById('pbaCommercial').value;
+    const yrcon = document.getElementById('yrconCommercial').value;
+    const ht1 = document.getElementById('ht1Commercial').value;
+    const cool = document.getElementById('coolCommercial').value;
+    const watr = document.getElementById('watrCommercial').value;
+    const wlcns = document.getElementById('wlcnsCommercial').value;
+    const rfcns = document.getElementById('rfcnsCommercial').value;
+    const rfcool = document.getElementById('rfcoolCommercial').value;
+    const rftilt = document.getElementById('rftiltCommercial').value;
+    const glsspc = document.getElementById('glsspcCommercial').value;
+    const eqglss = document.getElementById('eqglssCommercial').value;
+    const flceilht = document.getElementById('flceilhtCommercial').value;
+    const renov = document.getElementById('renovCommercial').value;
+    const mainht = document.getElementById('mainhtCommercial').value;
+
 
     // Send data to the Python backend via a POST request
     fetch('/api/predict/commercial', {
@@ -121,6 +137,21 @@ function updateCommercialOutput() {
             freestn: freestn,
             sqft: sqft,
             nfloor: nfloor,
+            cendiv: cendiv,
+            pba: pba,
+            yrcon: yrcon,
+            ht1: ht1,
+            cool: cool,
+            watr: watr,
+            wlcns: wlcns,
+            rfcns: rfcns,
+            rfcool: rfcool,
+            rftilt: rftilt,
+            glsspc: glsspc,
+            eqglss: eqglss,
+            flceilht: flceilht,
+            renov: renov,
+            mainht: mainht
         }),
     })
     .then(response => response.json())
@@ -212,6 +243,23 @@ function saveCommercialPreset() {
     const freestn = document.getElementById('freestnCommercial').value;
     const sqft = document.getElementById('sqftCommercial').value;
     const nfloor = document.getElementById('nfloorCommercial').value;
+    const cendiv = document.getElementById('cendivCommercial').value;
+    const pba = document.getElementById('pbaCommercial').value;
+    const yrcon = document.getElementById('yrconCommercial').value;
+    const ht1 = document.getElementById('ht1Commercial').value;
+    const cool = document.getElementById('coolCommercial').value;
+    const watr = document.getElementById('watrCommercial').value;
+    const wlcns = document.getElementById('wlcnsCommercial').value;
+    const rfcns = document.getElementById('rfcnsCommercial').value;
+    const rfcool = document.getElementById('rfcoolCommercial').value;
+    const rftilt = document.getElementById('rftiltCommercial').value;
+    const glsspc = document.getElementById('glsspcCommercial').value;
+    const eqglss = document.getElementById('eqglssCommercial').value;
+    const flceilht = document.getElementById('flceilhtCommercial').value;
+    const renov = document.getElementById('renovCommercial').value;
+    const mainht = document.getElementById('mainhtCommercial').value;    
+
+
     // Extract the predicted energy from the result element
     const resultElement = document.getElementById('commercialResult');
     const predictedEnergyMatch = resultElement.innerText.match(/([\d.]+) kWh/);
@@ -221,6 +269,21 @@ function saveCommercialPreset() {
         freestn: freestn,
         sqft: sqft,
         nfloor: nfloor,
+        cendiv: cendiv,
+        pba: pba,
+        yrcon: yrcon,
+        ht1: ht1,
+        cool: cool,
+        watr: watr,
+        wlcns: wlcns,
+        rfcns: rfcns,
+        rfcool: rfcool,
+        rftilt: rftilt,
+        glsspc: glsspc,
+        eqglss: eqglss,
+        flceilht: flceilht,
+        renov: renov,
+        mainht: mainht,
         predictedEnergy: predictedEnergy
     };
 
@@ -275,6 +338,22 @@ function loadCommercialPreset(presetName) {
         document.getElementById('freestnCommercial').value = presetData.freestn;
         document.getElementById('sqftCommercial').value = presetData.sqft;
         document.getElementById('nfloorCommercial').value = presetData.nfloor;
+        document.getElementById('cendivCommercial').value = preset.data.cendiv;
+        document.getElementById('pbaCommercial').value = preset.data.pba;
+        document.getElementById('yrconCommercial').value = preset.data.yrcon;
+        document.getElementById('ht1Commercial').value = preset.data.ht1;
+        document.getElementById('coolCommercial').value = preset.data.cool;
+        document.getElementById('watrCommercial').value = preset.data.watr;
+        document.getElementById('wlcnsCommercial').value = preset.data.wlcns;
+        document.getElementById('rfcnsCommercial').value = preset.data.rfcns;
+        document.getElementById('rfcoolCommercial').value = preset.data.rfcool;
+        document.getElementById('rftiltCommercial').value = preset.data.rftilt;
+        document.getElementById('glsspcCommercial').value = preset.data.glsspc;
+        document.getElementById('eqglssCommercial').value = preset.data.eqglss;
+        document.getElementById('flceilhtCommercial').value = preset.data.flceilht;
+        document.getElementById('renovCommercial').value = preset.data.renov;
+        document.getElementById('mainhtCommercial').value = preset.data.mainht;
+      
 
         // Display the saved predicted energy consumption
         document.getElementById('commercialResult').innerHTML = `<h3>Predicted Commercial Energy Consumption: ${presetData.predictedEnergy} kWh</h3>`;
