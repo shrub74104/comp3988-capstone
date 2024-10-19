@@ -39,16 +39,154 @@
                 <!-- Residential Parameters -->
                 <h3>Residential Prediction</h3>
                 <div class="mb-3">
-                    <label for="houseSizeResidential" class="form-label">House Size (sq ft)</label>
-                    <input type="number" class="form-control" id="houseSizeResidential" placeholder="e.g., 1500" required min="10" max="10000">
+                    <label for="yearMadeRangeResidential" class="form-label">Year Made Range</label>
+                    <select class="form-select" id="yearMadeRangeResidential" required>
+                        <option value="1">Before 1950</option>
+                        <option value="2">1950–1979</option>
+                        <option value="3">1980–1999</option>
+                        <option value="4">2000–2009</option>
+                        <option value="5">2010 or later</option>
+                    </select>
                 </div>
+                
                 <div class="mb-3">
-                    <label for="numPeopleResidential" class="form-label">Number of People</label>
-                    <input type="number" class="form-control" id="numPeopleResidential" placeholder="e.g., 3" required min="1" max="10">
+                    <label for="hdd65Residential" class="form-label">Heating Degree Days (HDD65) (How many days in a year is heating required?)</label>
+                    <input type="number" class="form-control" id="hdd65Residential" required>
                 </div>
+                
                 <div class="mb-3">
-                    <label for="yearBuiltResidential" class="form-label">Year Built</label>
-                    <input type="number" class="form-control" id="yearBuiltResidential" placeholder="e.g., 2005" required min="1900" max="2023">
+                    <label for="cdd65Residential" class="form-label">Cooling Degree Days (CDD65) (How many days in a year is cooling required?)</label>
+                    <input type="number" class="form-control" id="cdd65Residential" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="windowsResidential" class="form-label">Windows</label>
+                    <select class="form-select" id="windowsResidential" required>
+                        <option value="1">Single-pane</option>
+                        <option value="2">Double-pane</option>
+                        <option value="3">Triple-pane</option>
+                        <option value="4">Other</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="householdSizeResidential" class="form-label">Household Size (How many people live in the house?)</label>
+                    <input type="number" class="form-control" id="householdSizeResidential" required min="1">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="wallTypeResidential" class="form-label">Wall Type</label>
+                    <select class="form-select" id="wallTypeResidential" required>
+                        <option value="1">Brick</option>
+                        <option value="2">Siding</option>
+                        <option value="3">Stucco</option>
+                        <option value="4">Concrete</option>
+                        <option value="5">Other</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="roofTypeResidential" class="form-label">Roof Type</label>
+                    <select class="form-select" id="roofTypeResidential" required>
+                        <option value="1">Flat roof</option>
+                        <option value="2">Gabled roof</option>
+                        <option value="3">Other</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="fuelHeatResidential" class="form-label">Fuel for Main Heating</label>
+                    <select class="form-select" id="fuelHeatResidential" required>
+                        <option value="1">Electricity</option>
+                        <option value="2">Natural gas</option>
+                        <option value="3">Fuel oil</option>
+                        <option value="4">Propane</option>
+                        <option value="5">Wood</option>
+                        <option value="6">Solar</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="fuelTypeWaterResidential" class="form-label">Fuel for Water Heating</label>
+                    <select class="form-select" id="fuelTypeWaterResidential" required>
+                        <option value="1">Electricity</option>
+                        <option value="2">Natural gas</option>
+                        <option value="3">Fuel oil</option>
+                        <option value="4">Propane</option>
+                        <option value="5">Wood</option>
+                        <option value="6">Solar</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="coolTypeResidential" class="form-label">Air Conditioning Type</label>
+                    <select class="form-select" id="coolTypeResidential" required>
+                        <option value="1">Central air</option>
+                        <option value="2">Window unit</option>
+                        <option value="3">No air conditioning</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="numFrigResidential" class="form-label">Number of Refrigerators</label>
+                    <input type="number" class="form-control" id="numFrigResidential" required min="0">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="numPCResidential" class="form-label">Number of Personal Computers</label>
+                    <input type="number" class="form-control" id="numPCResidential" required min="0">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="numTVResidential" class="form-label">Number of Televisions</label>
+                    <input type="number" class="form-control" id="numTVResidential" required min="0">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="totUCsqftResidential" class="form-label">Total Square Meters</label>
+                    <input type="number" class="form-control" id="totUCsqftResidential" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="roofColorResidential" class="form-label">Roof Color</label>
+                    <select class="form-select" id="roofColorResidential" required>
+                        <option value="1">Light-colored</option>
+                        <option value="2">Dark-colored</option>
+                        <option value="3">Other</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="windowShadesResidential" class="form-label">Window Shades?</label>
+                    <select class="form-select" id="windowShadesResidential" required>
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="atticResidential" class="form-label">Attic?</label>
+                    <select class="form-select" id="atticResidential" required>
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="solarPanelsResidential" class="form-label">Solar Panels?</label>
+                    <select class="form-select" id="solarPanelsResidential" required>
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="ductworkResidential" class="form-label">Ductwork?</label>
+                    <select class="form-select" id="ductworkResidential" required>
+                        <option value="1">Sealed</option>
+                        <option value="2">Unsealed</option>
+                        <option value="3">No ductwork</option>
+                    </select>
                 </div>
             
                 <button type="submit" class="btn btn-primary">Predict Energy Consumption</button>

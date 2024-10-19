@@ -80,18 +80,34 @@ document.getElementById('commercialForm').addEventListener('submit', function (e
 
 // Update residential output by fetching prediction from the Python backend
 function updateResidentialOutput() {
-    const houseSize = document.getElementById('houseSizeResidential').value;
-    const numPeople = document.getElementById('numPeopleResidential').value;
-    const yearBuilt = document.getElementById('yearBuiltResidential').value;
+    const houseSize = document.getElementById('totUCsqftResidential').value;
+    const numPeople = document.getElementById('householdSizeResidential').value;
+    const yearMadeRange = document.getElementById('yearMadeRangeResidential').value;
+    const hdd65 = document.getElementById('hdd65Residential').value;
+    const cdd65 = document.getElementById('cdd65Residential').value;
+    const windows = document.getElementById('windowsResidential').value;
+    const wallType = document.getElementById('wallTypeResidential').value;
+    const roofType = document.getElementById('roofTypeResidential').value;
+    const fuelHeat = document.getElementById('fuelHeatResidential').value;
+    const fuelWater = document.getElementById('fuelTypeWaterResidential').value;
+    const coolType = document.getElementById('coolTypeResidential').value;
+    const numFridges = document.getElementById('numFrigResidential').value;
+    const numPCs = document.getElementById('numPCResidential').value;
+    const numTVs = document.getElementById('numTVResidential').value;
+    const roofColor = document.getElementById('roofColorResidential').value;
+    const windowShades = document.getElementById('windowShadesResidential').value;
+    const attic = document.getElementById('atticResidential').value;
+    const solarPanels = document.getElementById('solarPanelsResidential').value;
+    const ductwork = document.getElementById('ductworkResidential').value;
 
     // Send data to the Python backend via a POST request
     fetch('/api/predict/residential', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            houseSize: houseSize,
-            numPeople: numPeople,
-            yearBuilt: yearBuilt,
+            houseSize, numPeople, yearMadeRange, hdd65, cdd65, windows, wallType, roofType,
+            fuelHeat, fuelWater, coolType, numFridges, numPCs, numTVs, roofColor,
+            windowShades, attic, solarPanels, ductwork
         }),
     })
     .then(response => response.json())
@@ -173,14 +189,31 @@ document.getElementById('clearAllResidentialButton').addEventListener('click', c
 
 function clearAllResidential() {
     // Clear Residential form inputs
-    document.getElementById('houseSizeResidential').value = '';
-    document.getElementById('numPeopleResidential').value = '';
-    document.getElementById('yearBuiltResidential').value = '';
+    document.getElementById('totUCsqftResidential').value = '';
+    document.getElementById('householdSizeResidential').value = ''; // num people
+    document.getElementById('yearMadeRangeResidential').value = '';
+    document.getElementById('hdd65Residential').value = '';
+    document.getElementById('cdd65Residential').value = '';
+    document.getElementById('windowsResidential').value = '';
+    document.getElementById('wallTypeResidential').value = '';
+    document.getElementById('roofTypeResidential').value = '';
+    document.getElementById('fuelHeatResidential').value = '';
+    document.getElementById('fuelTypeWaterResidential').value = '';
+    document.getElementById('coolTypeResidential').value = '';
+    document.getElementById('numFrigResidential').value = '';
+    document.getElementById('numPCResidential').value = '';
+    document.getElementById('numTVResidential').value = '';
+    document.getElementById('roofColorResidential').value = '';
+    document.getElementById('windowShadesResidential').value = '';
+    document.getElementById('atticResidential').value = '';
+    document.getElementById('solarPanelsResidential').value = '';
+    document.getElementById('ductworkResidential').value = '';
 
     // Clear Residential result display
     document.getElementById('residentialResult').innerHTML = '';
     document.getElementById('residentialResult').style.display = 'none';
 }
+
 
 // Clear all inputs and results for Commercial
 document.getElementById('clearAllCommercialButton').addEventListener('click', clearAllCommercial);
@@ -190,6 +223,21 @@ function clearAllCommercial() {
     document.getElementById('freestnCommercial').value = '';
     document.getElementById('sqftCommercial').value = '';
     document.getElementById('nfloorCommercial').value = '';
+    document.getElementById('cendivCommercial').value = '';
+    document.getElementById('pbaCommercial').value = '';
+    document.getElementById('yrconCommercial').value = '';
+    document.getElementById('ht1Commercial').value = '';
+    document.getElementById('coolCommercial').value = '';
+    document.getElementById('watrCommercial').value = '';
+    document.getElementById('wlcnsCommercial').value = '';
+    document.getElementById('rfcnsCommercial').value = '';
+    document.getElementById('rfcoolCommercial').value = '';
+    document.getElementById('rftiltCommercial').value = '';
+    document.getElementById('glsspcCommercial').value = '';
+    document.getElementById('eqglssCommercial').value = '';
+    document.getElementById('flceilhtCommercial').value = '';
+    document.getElementById('renovCommercial').value = '';
+    document.getElementById('mainhtCommercial').value = '';
 
     // Clear Commercial result display
     document.getElementById('commercialResult').innerHTML = '';
@@ -208,19 +256,35 @@ function saveResidentialPreset() {
         alert("Please enter a preset name!");
         return;
     }
-
-    const houseSize = document.getElementById('houseSizeResidential').value;
-    const numPeople = document.getElementById('numPeopleResidential').value;
-    const yearBuilt = document.getElementById('yearBuiltResidential').value;
+    const houseSize = document.getElementById('totUCsqftResidential').value;
+    const numPeople = document.getElementById('householdSizeResidential').value;
+    const yearMadeRange = document.getElementById('yearMadeRangeResidential').value;
+    const hdd65 = document.getElementById('hdd65Residential').value;
+    const cdd65 = document.getElementById('cdd65Residential').value;
+    const windows = document.getElementById('windowsResidential').value;
+    const wallType = document.getElementById('wallTypeResidential').value;
+    const roofType = document.getElementById('roofTypeResidential').value;
+    const fuelHeat = document.getElementById('fuelHeatResidential').value;
+    const fuelWater = document.getElementById('fuelTypeWaterResidential').value;
+    const coolType = document.getElementById('coolTypeResidential').value;
+    const numFridges = document.getElementById('numFrigResidential').value;
+    const numPCs = document.getElementById('numPCResidential').value;
+    const numTVs = document.getElementById('numTVResidential').value;
+    const roofColor = document.getElementById('roofColorResidential').value;
+    const windowShades = document.getElementById('windowShadesResidential').value;
+    const attic = document.getElementById('atticResidential').value;
+    const solarPanels = document.getElementById('solarPanelsResidential').value;
+    const ductwork = document.getElementById('ductworkResidential').value;
+    
     // Extract the predicted energy from the result element
     const resultElement = document.getElementById('residentialResult');
     const predictedEnergyMatch = resultElement.innerText.match(/([\d.]+) kWh/);
     const predictedEnergy = predictedEnergyMatch ? parseFloat(predictedEnergyMatch[1]) : 0;
 
     const presetData = {
-        houseSize: houseSize,
-        numPeople: numPeople,
-        yearBuilt: yearBuilt,
+        houseSize, numPeople, yearMadeRange, hdd65, cdd65, windows, wallType, roofType,
+        fuelHeat, fuelWater, coolType, numFridges, numPCs, numTVs, roofColor,
+        windowShades, attic, solarPanels, ductwork,
         predictedEnergy: predictedEnergy
     };
 
@@ -305,9 +369,25 @@ function loadResidentialPreset(presetName) {
         const presetData = preset.data;
 
         // Populate the residential input fields with the preset data
-        document.getElementById('houseSizeResidential').value = presetData.houseSize;
-        document.getElementById('numPeopleResidential').value = presetData.numPeople;
-        document.getElementById('yearBuiltResidential').value = presetData.yearBuilt;
+        document.getElementById('totUCsqftResidential').value = preset.data.houseSize;
+        document.getElementById('householdSizeResidential').value = preset.data.numPeople;
+        document.getElementById('yearMadeRangeResidential').value = preset.data.yearMadeRange;
+        document.getElementById('hdd65Residential').value = preset.data.hdd65;
+        document.getElementById('cdd65Residential').value = preset.data.cdd65;
+        document.getElementById('windowsResidential').value = preset.data.windows;
+        document.getElementById('wallTypeResidential').value = preset.data.wallType;
+        document.getElementById('roofTypeResidential').value = preset.data.roofType;
+        document.getElementById('fuelHeatResidential').value = preset.data.fuelHeat;
+        document.getElementById('fuelTypeWaterResidential').value = preset.data.fuelWater;
+        document.getElementById('coolTypeResidential').value = preset.data.coolType;
+        document.getElementById('numFrigResidential').value = preset.data.numFridges;
+        document.getElementById('numPCResidential').value = preset.data.numPCs;
+        document.getElementById('numTVResidential').value = preset.data.numTVs;
+        document.getElementById('roofColorResidential').value = preset.data.roofColor;
+        document.getElementById('windowShadesResidential').value = preset.data.windowShades;
+        document.getElementById('atticResidential').value = preset.data.attic;
+        document.getElementById('solarPanelsResidential').value = preset.data.solarPanels;
+        document.getElementById('ductworkResidential').value = preset.data.ductwork;
 
         // Display the saved predicted energy consumption
         document.getElementById('residentialResult').innerHTML = `<h3>Predicted Residential Energy Consumption: ${presetData.predictedEnergy} kWh</h3>`;

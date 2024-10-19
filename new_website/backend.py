@@ -7,12 +7,47 @@ CORS(app, origins=['http://localhost:5000'])
 @app.route('/api/predict/residential', methods=['POST'])
 def predict_residential():
     data = request.get_json()
-    house_size = int(data.get('houseSize', 0))
+    house_size = int(data.get('houseSize', 0)) * 10.764 # MUST CONVERT FROM METER SQUARE TO SQUARE FEET
     num_people = int(data.get('numPeople', 0))
-    year_built = int(data.get('yearBuilt', 0))
+    year_made_range = int(data.get('yearMadeRange', 0))
+    hdd65 = int(data.get('hdd65', 0)) * 24 # MUST CONVERT TO HOURS
+    cdd65 = int(data.get('cdd65', 0)) * 24 # MUST CONVERT TO HOURS
+    windows = int(data.get('windows', 0))
+    wall_type = int(data.get('wallType', 0))
+    roof_type = int(data.get('roofType', 0))
+    fuel_heat = int(data.get('fuelHeat', 0))
+    fuel_water = int(data.get('fuelWater', 0))
+    cool_type = int(data.get('coolType', 0))
+    num_fridges = int(data.get('numFridges', 0))
+    num_pcs = int(data.get('numPCs', 0))
+    num_tvs = int(data.get('numTVs', 0))
+    roof_color = int(data.get('roofColor', 0))
+    window_shades = int(data.get('windowShades', 0))
+    attic = int(data.get('attic', 0))
+    solar_panels = int(data.get('solarPanels', 0))
+    ductwork = int(data.get('ductwork', 0))
 
-    # Perform your prediction logic here
-    predicted_energy = (house_size * 0.5) + (num_people * 1.2) + ((2023 - year_built) * 0.3)
+    # Sam to adjust the coefficients based on data and models
+    predicted_energy = (
+        (house_size * 0.4) + 
+        (num_people * 1.5) + 
+        (hdd65 * 0.1) + 
+        (cdd65 * 0.1) + 
+        (windows * 0.5) + 
+        (wall_type * 0.2) + 
+        (roof_type * 0.3) +
+        (fuel_heat * 10) + 
+        (fuel_water * 5) + 
+        (cool_type * 8) + 
+        (num_fridges * 2) + 
+        (num_pcs * 1.5) + 
+        (num_tvs * 1.2) + 
+        (roof_color * 0.1) + 
+        (window_shades * 0.2) + 
+        (attic * 0.4) + 
+        (solar_panels * -10) +  # Assume solar panels reduce energy consumption
+        (ductwork * 0.3)
+    )
 
     return jsonify({'predictedEnergy': predicted_energy})
 
