@@ -43,6 +43,7 @@ default_cbecs = cbecs_input.mean().to_dict()
 model_recs = load_model('../models/saved_models/recs20.h5', custom_objects={'r_squared': r_squared})
 model_cbecs = load_model('../models/saved_models/cbecs12.h5', custom_objects={'r_squared': r_squared})
 
+print('starting...')
 app = Flask(__name__)
 CORS(app, origins=['http://localhost:5000'])
 @app.route('/api/predict/residential', methods=['POST'])
@@ -89,7 +90,7 @@ def predict_residential():
 @app.route('/api/predict/commercial', methods=['POST'])
 def predict_commercial():
     data = request.get_json()
-    
+    print('pred com')
     data_dict = {
         'FREESTN': int(data.get('freestn', 0)),
         'SQFT': int(data.get('sqft', 0)),
@@ -120,10 +121,11 @@ def predict_commercial():
     predictions = model_cbecs.predict(input_for_prediction)[1]
     predictions = scaler_y_cbecs.inverse_transform(predictions)
     
-    predictions_df = pd.DataFrame(predictions, columns=recs_target)
+    predictions_df = pd.DataFrame(predictions, columns=cbecs_target)
 
-    # Extract the 'KWH' value
-    predicted_energy = float(predictions_df['KWH'].iloc[0])
+    # Extract the 'ELCNS' value
+    predicted_energy = float(predictions_df['ELCNS'].iloc[0])
+    print(predictions_df)
     # As long as predicted energy is a valid number, just return it and everything will work.
     return jsonify({'predictedEnergy': predicted_energy})
 
