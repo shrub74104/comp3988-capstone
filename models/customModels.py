@@ -59,7 +59,11 @@ def build_transformer_model(input_dim, out_shape, d_model, num_heads, ff_dim, nu
 
 def transformer(in_shape, out_shape):
     model = build_transformer_model(input_dim=in_shape, out_shape=out_shape, d_model=512, num_heads=16, ff_dim=512, num_layers=4)
-    model.compile(optimizer=Adam(learning_rate=1e-5), loss='mse', metrics=['mae', r_squared])
+    model.compile(
+        optimizer=Adam(learning_rate=1e-5),
+        loss='mean_squared_error',
+        metrics=['mean_absolute_error', r_squared]
+    )
     return model
 
 def linear(in_shape, out_shape):
@@ -88,7 +92,11 @@ def linear(in_shape, out_shape):
     output_layer = Dense(out_shape, activation='linear')(x)
 
     model = Model(inputs=input_layer, outputs=output_layer)
-    model.compile(optimizer=Adam(learning_rate=1e-4), loss='mse', metrics=['mae', r_squared])
+    model.compile(
+        optimizer=Adam(learning_rate=1e-5),
+        loss='mean_squared_error',
+        metrics=['mean_absolute_error', r_squared]
+    )
 
     return model
 
@@ -100,8 +108,8 @@ class LearningRecorder(tf.keras.callbacks.Callback):
         self.val_r_squared = []
     
     def on_epoch_end(self, epoch, logs=None):
-        self.mae.append(logs.get('mae'))
-        self.val_mae.append(logs.get('val_mae'))
+        self.mae.append(logs.get('mean_absolute_error'))
+        self.val_mae.append(logs.get('val_mean_absolute_error'))
         self.r_squared.append(logs.get('r_squared'))
         self.val_r_squared.append(logs.get('val_r_squared'))
         

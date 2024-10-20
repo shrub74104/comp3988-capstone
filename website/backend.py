@@ -1,88 +1,129 @@
 from flask import Flask, request, jsonify,render_template, url_for, redirect
 from flask_cors import CORS
+from tensorflow.keras.models import load_model
+import pandas as pd
+import tensorflow.keras.backend as K
+from sklearn.preprocessing import StandardScaler
+
+def r_squared(y_true, y_pred):
+    ss_res = K.sum(K.square(y_true - y_pred)) 
+    ss_tot = K.sum(K.square(y_true - K.mean(y_true))) 
+    return 1 - ss_res / (ss_tot + K.epsilon())
+
+recs20 = pd.read_csv('../datasets/recs2020_public_v7.csv').drop(columns=['DOEID'])
+recs20 = recs20.drop(columns=['BTUELSPH', 'BTUELCOL', 'BTUELWTH', 'BTUELRFG', 'BTUELRFG1', 'BTUELRFG2', 'BTUELFRZ', 'BTUELCOK', 'BTUELMICRO', 'BTUELCW', 'BTUELCDR', 'BTUELDWH', 'BTUELLGT', 'BTUELTVREL', 'BTUELTV1', 'BTUELTV2', 'BTUELTV3', 'BTUELAHUHEAT', 'BTUELAHUCOL', 'BTUELCFAN', 'BTUELDHUM', 'BTUELHUM', 'BTUELPLPMP', 'BTUELHTBPMP', 'BTUELHTBHEAT', 'BTUELEVCHRG', 'BTUELNEC', 'BTUELOTH', 'DOLELSPH', 'DOLELCOL', 'DOLELWTH', 'DOLELRFG', 'DOLELRFG1', 'DOLELRFG2', 'DOLELFRZ', 'DOLELCOK', 'DOLELMICRO', 'DOLELCW', 'DOLELCDR', 'DOLELDWH', 'DOLELLGT', 'DOLELTVREL', 'DOLELTV1', 'DOLELTV2', 'DOLELTV3', 'DOLELAHUHEAT', 'DOLELAHUCOL', 'DOLELCFAN', 'DOLELDHUM', 'DOLELHUM', 'DOLELPLPMP', 'DOLELHTBPMP', 'DOLELHTBHEAT', 'DOLELEVCHRG', 'DOLELNEC'])
+recs_target = ['KWHCDR', 'KWHSPH', 'KWHCFAN', 'KWH', 'KWHNEC', 'KWHPLPMP', 'KWHAHUHEAT', 'KWHCOL', 'KWHTVREL', 'KWHHTBHEAT', 'KWHCW', 'KWHAHUCOL', 'KWHCOK', 'KWHFRZ', 'KWHRFG2', 'KWHDWH', 'KWHHUM', 'KWHRFG1', 'KWHTV1', 'KWHLGT', 'KWHRFG', 'KWHMICRO', 'KWHWTH', 'KWHHTBPMP', 'KWHDHUM', 'KWHTV2']
+recs_output = recs20[recs_target]
+recs_input = recs20.drop(columns=recs_target)
+
+non_numeric_columns = recs_input.select_dtypes(exclude=['number']).columns
+recs_input = pd.get_dummies(recs_input, columns=non_numeric_columns)
+scaler_recs = StandardScaler()
+scaler_recs.fit_transform(recs_input)
+
+scaler_y_recs = StandardScaler()
+scaler_y_recs.fit_transform(recs_output)
+default_recs = recs_input.mean().to_dict()
+
+
+cbecs12 = pd.read_csv('../datasets/2012_public_use_data_aug2016.csv').drop(columns=['PUBID'])
+cbecs12 = cbecs12.drop(columns=['ELBTU', 'ELEXP', 'ELHTBTU','ELCLBTU','ELVNBTU','ELWTBTU','ELLTBTU','ELCKBTU','ELRFBTU','ELOFBTU','ELPCBTU','ELOTBTU'])
+cbecs_target = ['FINALWT', 'ELCNS']
+cbecs_output = cbecs12[cbecs_target]
+cbecs_input = cbecs12.drop(columns=cbecs_target)
+
+scaler_cbecs = StandardScaler()
+scaler_cbecs.fit_transform(cbecs_input)
+
+scaler_y_cbecs = StandardScaler()
+scaler_y_cbecs.fit_transform(cbecs_output)
+default_cbecs = cbecs_input.mean().to_dict()
+
+
+model_recs = load_model('../models/saved_models/recs20.h5', custom_objects={'r_squared': r_squared})
+model_cbecs = load_model('../models/saved_models/cbecs12.h5', custom_objects={'r_squared': r_squared})
 
 app = Flask(__name__)
 CORS(app, origins=['http://localhost:5000'])
-
 @app.route('/api/predict/residential', methods=['POST'])
 def predict_residential():
     data = request.get_json()
-    house_size = int(data.get('houseSize', 0)) * 10.764 # MUST CONVERT FROM METER SQUARE TO SQUARE FEET
-    num_people = int(data.get('numPeople', 0))
-    year_made_range = int(data.get('yearMadeRange', 0))
-    hdd65 = int(data.get('hdd65', 0)) * 24 # MUST CONVERT TO HOURS
-    cdd65 = int(data.get('cdd65', 0)) * 24 # MUST CONVERT TO HOURS
-    windows = int(data.get('windows', 0))
-    wall_type = int(data.get('wallType', 0))
-    roof_type = int(data.get('roofType', 0))
-    fuel_heat = int(data.get('fuelHeat', 0))
-    fuel_water = int(data.get('fuelWater', 0))
-    cool_type = int(data.get('coolType', 0))
-    num_fridges = int(data.get('numFridges', 0))
-    num_pcs = int(data.get('numPCs', 0))
-    num_tvs = int(data.get('numTVs', 0))
-    roof_color = int(data.get('roofColor', 0))
-    window_shades = int(data.get('windowShades', 0))
-    attic = int(data.get('attic', 0))
-    solar_panels = int(data.get('solarPanels', 0))
-    ductwork = int(data.get('ductwork', 0))
+    data_dict = {
+        'HOUSE_SIZE': int(data.get('houseSize', 0)) * 10.764,  # Convert from meter square to square feet
+        'NUM_PEOPLE': int(data.get('numPeople', 0)),
+        'YEAR_MADE_RANGE': int(data.get('yearMadeRange', 0)),
+        'HDD65': int(data.get('hdd65', 0)) * 24,  # Convert to hours
+        'CDD65': int(data.get('cdd65', 0)) * 24,  # Convert to hours
+        'WINDOWS': int(data.get('windows', 0)),
+        'WALL_TYPE': int(data.get('wallType', 0)),
+        'ROOF_TYPE': int(data.get('roofType', 0)),
+        'FUEL_HEAT': int(data.get('fuelHeat', 0)),
+        'FUEL_WATER': int(data.get('fuelWater', 0)),
+        'COOL_TYPE': int(data.get('coolType', 0)),
+        'NUM_FRIDGES': int(data.get('numFridges', 0)),
+        'NUM_PCS': int(data.get('numPCs', 0)),
+        'NUM_TVS': int(data.get('numTVs', 0)),
+        'ROOF_COLOR': int(data.get('roofColor', 0)),
+        'WINDOW_SHADES': int(data.get('windowShades', 0)),
+        'ATTIC': int(data.get('attic', 0)),
+        'SOLAR_PANELS': int(data.get('solarPanels', 0)),
+        'DUCTWORK': int(data.get('ductwork', 0))
+    }
 
-    # Sam to adjust the coefficients based on data and models
-    predicted_energy = (
-        (house_size * 0.4) + 
-        (num_people * 1.5) + 
-        (hdd65 * 0.1) + 
-        (cdd65 * 0.1) + 
-        (windows * 0.5) + 
-        (wall_type * 0.2) + 
-        (roof_type * 0.3) +
-        (fuel_heat * 10) + 
-        (fuel_water * 5) + 
-        (cool_type * 8) + 
-        (num_fridges * 2) + 
-        (num_pcs * 1.5) + 
-        (num_tvs * 1.2) + 
-        (roof_color * 0.1) + 
-        (window_shades * 0.2) + 
-        (attic * 0.4) + 
-        (solar_panels * -10) +  # Assume solar panels reduce energy consumption
-        (ductwork * 0.3)
-    )
+    for key in default_recs:
+        if key in data_dict:
+            default_recs[key] = data_dict[key]
+    input_for_prediction = pd.DataFrame([default_recs])
+    
+    input_for_prediction = scaler_recs.fit_transform(input_for_prediction)
+    predictions = model_recs.predict(input_for_prediction)
+    predictions = scaler_y_recs.inverse_transform(predictions)
+    
+    predictions_df = pd.DataFrame(predictions, columns=recs_target)
+
+    # Extract the 'KWH' value
+    predicted_energy = float(predictions_df['KWH'].iloc[0])
 
     return jsonify({'predictedEnergy': predicted_energy})
 
 @app.route('/api/predict/commercial', methods=['POST'])
 def predict_commercial():
     data = request.get_json()
+    
+    data_dict = {
+        'FREESTN': int(data.get('freestn', 0)),
+        'SQFT': int(data.get('sqft', 0)),
+        'NFLOOR': int(data.get('nfloor', 0)),
+        'CENDIV': int(data.get('cendiv', 0)),
+        'PBA': int(data.get('pba', 0)),
+        'YRCON': int(data.get('yrcon', 0)),
+        'HT1': int(data.get('ht1', 0)),
+        'COOL': int(data.get('cool', 0)),
+        'WATR': int(data.get('watr', 0)),
+        'WLCNS': int(data.get('wlcns', 0)),
+        'RFCNS': int(data.get('rfcns', 0)),
+        'RFCOOL': int(data.get('rfcool', 0)),
+        'RFTILT': int(data.get('rftilt', 0)),
+        'GLSSPC': int(data.get('glsspc', 0)),
+        'EQGLSS': int(data.get('eqglss', 0)),
+        'FLCEILHT': int(data.get('flceilht', 0)),
+        'RENOV': int(data.get('renov', 0)),
+        'MAINHT': int(data.get('mainht', 0))
+    }
 
-    # Extract all parameters from the incoming data
-    freestn = int(data.get('freestn', 0))
-    sqft = int(data.get('sqft', 0))
-    nfloor = int(data.get('nfloor', 0))
-    cendiv = int(data.get('cendiv', 0))
-    pba = int(data.get('pba', 0))
-    yrcon = int(data.get('yrcon', 0))
-    ht1 = int(data.get('ht1', 0))
-    cool = int(data.get('cool', 0))
-    watr = int(data.get('watr', 0))
-    wlcns = int(data.get('wlcns', 0))
-    rfcns = int(data.get('rfcns', 0))
-    rfcool = int(data.get('rfcool', 0))
-    rftilt = int(data.get('rftilt', 0))
-    glsspc = int(data.get('glsspc', 0))
-    eqglss = int(data.get('eqglss', 0))
-    flceilht = int(data.get('flceilht', 0))
-    renov = int(data.get('renov', 0))
-    mainht = int(data.get('mainht', 0))
+    for key in default_cbecs:
+        if key in data_dict:
+            default_recs[key] = data_dict[key]
+    input_for_prediction = pd.DataFrame([default_cbecs])
+    
+    input_for_prediction = scaler_cbecs.fit_transform(input_for_prediction)
+    predictions = model_cbecs.predict(input_for_prediction)[1]
+    predictions = scaler_y_cbecs.inverse_transform(predictions)
+    
+    predictions_df = pd.DataFrame(predictions, columns=recs_target)
 
-    # Connect to Sams AI model here, this is just a dummy calculation. 
-    predicted_energy = (sqft * 0.2) + (nfloor * 5) + (freestn * 100) + \
-                       (cendiv * 2) + (pba * 1.5) + (yrcon * 0.05) + \
-                       (ht1 * 30) + (cool * 50) + (watr * 20) + \
-                       (wlcns * 15) + (rfcns * 10) + (rfcool * 5) + \
-                       (rftilt * 2) + (glsspc * 10) + (eqglss * 3) + \
-                       (flceilht * 1.5) + (renov * 20) + (mainht * 25)
-
+    # Extract the 'KWH' value
+    predicted_energy = float(predictions_df['KWH'].iloc[0])
     # As long as predicted energy is a valid number, just return it and everything will work.
     return jsonify({'predictedEnergy': predicted_energy})
 
