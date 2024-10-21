@@ -11,6 +11,9 @@ First install the `flask` and `flask-cors` Python modules:
 ```shell
 pip install flask
 pip install flask-cors
+pip install pandas
+pip install tensorflow
+pip install scikit-learn
 ```
 
 Then run the app:
