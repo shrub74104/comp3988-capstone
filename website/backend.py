@@ -45,8 +45,6 @@ scaler_cbecs.fit(cbecs_input)
 
 scaler_y_cbecs = StandardScaler()
 scaler_y_cbecs.fit(cbecs_output)
-print(cbecs_output)
-print(scaler_y_cbecs.transform(cbecs_output))
 default_cbecs = cbecs_input.mean().to_dict()
 
 
@@ -133,7 +131,6 @@ def predict_commercial():
 
     input_for_prediction = scaler_cbecs.transform(input_for_prediction)
     predictions = model_cbecs.predict(input_for_prediction)
-    print(predictions)
     predictions = scaler_y_cbecs.inverse_transform(predictions)
     
     predictions_df = pd.DataFrame(predictions, columns=cbecs_target)
