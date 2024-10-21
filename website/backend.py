@@ -45,9 +45,12 @@ scaler_cbecs.fit(cbecs_input)
 
 scaler_y_cbecs = StandardScaler()
 scaler_y_cbecs.fit(cbecs_output)
+
+test_X = scaler_cbecs.transform(cbecs_input)
+test_y = scaler_y_cbecs.transform(cbecs_output)
+predictions = model_cbecs.predict(test_X)
+
 default_cbecs = cbecs_input.mean().to_dict()
-
-
 
 print('starting...')
 app = Flask(__name__)
