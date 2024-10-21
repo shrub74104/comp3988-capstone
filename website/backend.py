@@ -10,38 +10,46 @@ def r_squared(y_true, y_pred):
     ss_tot = K.sum(K.square(y_true - K.mean(y_true))) 
     return 1 - ss_res / (ss_tot + K.epsilon())
 
+model_recs = load_model('../models/saved_models/recs20.h5', custom_objects={'r_squared': r_squared})
+model_cbecs = load_model('../models/saved_models/cbecs12.h5', custom_objects={'r_squared': r_squared})
+
 recs20 = pd.read_csv('../datasets/recs2020_public_v7.csv').drop(columns=['DOEID'])
 recs20 = recs20.drop(columns=['BTUELSPH', 'BTUELCOL', 'BTUELWTH', 'BTUELRFG', 'BTUELRFG1', 'BTUELRFG2', 'BTUELFRZ', 'BTUELCOK', 'BTUELMICRO', 'BTUELCW', 'BTUELCDR', 'BTUELDWH', 'BTUELLGT', 'BTUELTVREL', 'BTUELTV1', 'BTUELTV2', 'BTUELTV3', 'BTUELAHUHEAT', 'BTUELAHUCOL', 'BTUELCFAN', 'BTUELDHUM', 'BTUELHUM', 'BTUELPLPMP', 'BTUELHTBPMP', 'BTUELHTBHEAT', 'BTUELEVCHRG', 'BTUELNEC', 'BTUELOTH', 'DOLELSPH', 'DOLELCOL', 'DOLELWTH', 'DOLELRFG', 'DOLELRFG1', 'DOLELRFG2', 'DOLELFRZ', 'DOLELCOK', 'DOLELMICRO', 'DOLELCW', 'DOLELCDR', 'DOLELDWH', 'DOLELLGT', 'DOLELTVREL', 'DOLELTV1', 'DOLELTV2', 'DOLELTV3', 'DOLELAHUHEAT', 'DOLELAHUCOL', 'DOLELCFAN', 'DOLELDHUM', 'DOLELHUM', 'DOLELPLPMP', 'DOLELHTBPMP', 'DOLELHTBHEAT', 'DOLELEVCHRG', 'DOLELNEC'])
 recs_target = ['KWHCDR', 'KWHSPH', 'KWHCFAN', 'KWH', 'KWHNEC', 'KWHPLPMP', 'KWHAHUHEAT', 'KWHCOL', 'KWHTVREL', 'KWHHTBHEAT', 'KWHCW', 'KWHAHUCOL', 'KWHCOK', 'KWHFRZ', 'KWHRFG2', 'KWHDWH', 'KWHHUM', 'KWHRFG1', 'KWHTV1', 'KWHLGT', 'KWHRFG', 'KWHMICRO', 'KWHWTH', 'KWHHTBPMP', 'KWHDHUM', 'KWHTV2']
+for col in recs_target:
+    recs20 = recs20.dropna(subset=[col])
 recs_output = recs20[recs_target]
 recs_input = recs20.drop(columns=recs_target)
 
 non_numeric_columns = recs_input.select_dtypes(exclude=['number']).columns
 recs_input = pd.get_dummies(recs_input, columns=non_numeric_columns)
 scaler_recs = StandardScaler()
-scaler_recs.fit_transform(recs_input)
-
+scaler_recs.fit(recs_input)
+recs_input.fillna(1e-10, inplace=True)
 scaler_y_recs = StandardScaler()
-scaler_y_recs.fit_transform(recs_output)
+scaler_y_recs.fit(recs_output)
+    
 default_recs = recs_input.mean().to_dict()
-
 
 cbecs12 = pd.read_csv('../datasets/2012_public_use_data_aug2016.csv').drop(columns=['PUBID'])
 cbecs12 = cbecs12.drop(columns=['ELBTU', 'ELEXP', 'ELHTBTU','ELCLBTU','ELVNBTU','ELWTBTU','ELLTBTU','ELCKBTU','ELRFBTU','ELOFBTU','ELPCBTU','ELOTBTU'])
 cbecs_target = ['FINALWT', 'ELCNS']
+for col in cbecs_target:
+    cbecs12 = cbecs12.dropna(subset=[col])
 cbecs_output = cbecs12[cbecs_target]
 cbecs_input = cbecs12.drop(columns=cbecs_target)
 
 scaler_cbecs = StandardScaler()
-scaler_cbecs.fit_transform(cbecs_input)
+cbecs_input.fillna(1e-10, inplace=True)
+scaler_cbecs.fit(cbecs_input)
 
 scaler_y_cbecs = StandardScaler()
-scaler_y_cbecs.fit_transform(cbecs_output)
+scaler_y_cbecs.fit(cbecs_output)
+print(cbecs_output)
+print(scaler_y_cbecs.transform(cbecs_output))
 default_cbecs = cbecs_input.mean().to_dict()
 
 
-model_recs = load_model('../models/saved_models/recs20.h5', custom_objects={'r_squared': r_squared})
-model_cbecs = load_model('../models/saved_models/cbecs12.h5', custom_objects={'r_squared': r_squared})
 
 print('starting...')
 app = Flask(__name__)
@@ -75,36 +83,27 @@ def predict_residential():
         'SOLAR': int(data.get('solarPanels', 0))
     }
 
-    # Debug: Check what is being received in the request
-    print("Received data:", data)
-
-    # Debug: Check if the parameters are correctly mapped to data_dict
-    print("Mapped data_dict:", data_dict)
-
     for key in default_recs:
         if key in data_dict:
             default_recs[key] = data_dict[key]
 
-    # Debug: Check the final input for prediction
-    print("Final input for prediction:", default_recs)
-
     input_for_prediction = pd.DataFrame([default_recs])
     
-    input_for_prediction = scaler_recs.fit_transform(input_for_prediction)
+    input_for_prediction = scaler_recs.transform(input_for_prediction)
     predictions = model_recs.predict(input_for_prediction)
     predictions = scaler_y_recs.inverse_transform(predictions)
     
     predictions_df = pd.DataFrame(predictions, columns=recs_target)
 
     # Extract the 'KWH' value
-    predicted_energy = float(predictions_df['KWH'].iloc[0])
+    predicted_energy = float(predictions_df['KWH'])
 
     return jsonify({'predictedEnergy': predicted_energy})
 
 @app.route('/api/predict/commercial', methods=['POST'])
 def predict_commercial():
-    data = request.get_json()
     print('pred com')
+    data = request.get_json()
     data_dict = {
         'FREESTN': int(data.get('freestn', 0)),
         'SQFT': int(data.get('sqft', 0)),
@@ -126,31 +125,21 @@ def predict_commercial():
         'MAINHT': int(data.get('mainht', 0))
     }
 
-    # Debug: Check what is being received in the request
-    print("Received data:", data)
-
-    # Debug: Check if the parameters are correctly mapped to data_dict
-    print("Mapped data_dict:", data_dict)
-
     for key in default_cbecs:
         if key in data_dict:
             default_cbecs[key] = data_dict[key]
     
-    
-    # Debug: Check the final input for prediction
-    print("Final input for prediction:", default_recs)
-
     input_for_prediction = pd.DataFrame([default_cbecs])
 
-    input_for_prediction = scaler_cbecs.fit_transform(input_for_prediction)
-    predictions = model_cbecs.predict(input_for_prediction)[1]
+    input_for_prediction = scaler_cbecs.transform(input_for_prediction)
+    predictions = model_cbecs.predict(input_for_prediction)
+    print(predictions)
     predictions = scaler_y_cbecs.inverse_transform(predictions)
     
     predictions_df = pd.DataFrame(predictions, columns=cbecs_target)
 
     # Extract the 'ELCNS' value
-    predicted_energy = float(predictions_df['ELCNS'].iloc[0])
-    print(predictions_df)
+    predicted_energy = float(predictions_df['ELCNS'])
     # As long as predicted energy is a valid number, just return it and everything will work.
     return jsonify({'predictedEnergy': predicted_energy})
 
