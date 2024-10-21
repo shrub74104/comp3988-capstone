@@ -49,31 +49,45 @@ CORS(app, origins=['http://localhost:5000'])
 @app.route('/api/predict/residential', methods=['POST'])
 def predict_residential():
     data = request.get_json()
+
+    # THIS IS FINALISED, ALL COLUMNS EXIST IN THE RECS2020 AND ALL VALUES ARE FOR THE RECS2020 DATASET
     data_dict = {
-        'HOUSE_SIZE': int(data.get('houseSize', 0)) * 10.764,  # Convert from meter square to square feet
-        'NUM_PEOPLE': int(data.get('numPeople', 0)),
-        'YEAR_MADE_RANGE': int(data.get('yearMadeRange', 0)),
+        'TYPEHUQ': int(data.get('typeHousingUnit', 0)),
+        'YEARMADERANGE': int(data.get('yearMadeRange', 0)),
+        'SQFTEST': int(data.get('sqft', 0)) * 10.764,  # Convert from square meters to square feet
+        'NHSLDMEM': int(data.get('householdSize', 0)),
+        'STORIES': int(data.get('stories', 0)),
+        'BEDROOMS': int(data.get('bedrooms', 0)),
         'HDD65': int(data.get('hdd65', 0)) * 24,  # Convert to hours
         'CDD65': int(data.get('cdd65', 0)) * 24,  # Convert to hours
-        'WINDOWS': int(data.get('windows', 0)),
-        'WALL_TYPE': int(data.get('wallType', 0)),
-        'ROOF_TYPE': int(data.get('roofType', 0)),
-        'FUEL_HEAT': int(data.get('fuelHeat', 0)),
-        'FUEL_WATER': int(data.get('fuelWater', 0)),
-        'COOL_TYPE': int(data.get('coolType', 0)),
-        'NUM_FRIDGES': int(data.get('numFridges', 0)),
-        'NUM_PCS': int(data.get('numPCs', 0)),
-        'NUM_TVS': int(data.get('numTVs', 0)),
-        'ROOF_COLOR': int(data.get('roofColor', 0)),
-        'WINDOW_SHADES': int(data.get('windowShades', 0)),
+        'WINDOWS': int(data.get('numWindows', 0)),
+        'TYPEGLASS': int(data.get('typeGlass', 0)),
+        'WALLTYPE': int(data.get('wallType', 0)),
+        'ROOFTYPE': int(data.get('roofType', 0)),
+        'FUELHEAT': int(data.get('fuelHeat', 0)),
+        'EQUIPM': int(data.get('equipm', 0)),
+        'ACEQUIPM_PUB': int(data.get('acEquipm', 0)),
+        'DISHWASH': int(data.get('dishwash', 0)),
+        'NUMFRIG': int(data.get('numFrig', 0)),
+        'DESKTOP': int(data.get('numPC', 0)),
+        'TVCOLOR': int(data.get('numTV', 0)),
         'ATTIC': int(data.get('attic', 0)),
-        'SOLAR_PANELS': int(data.get('solarPanels', 0)),
-        'DUCTWORK': int(data.get('ductwork', 0))
+        'SOLAR': int(data.get('solarPanels', 0))
     }
+
+    # Debug: Check what is being received in the request
+    print("Received data:", data)
+
+    # Debug: Check if the parameters are correctly mapped to data_dict
+    print("Mapped data_dict:", data_dict)
 
     for key in default_recs:
         if key in data_dict:
             default_recs[key] = data_dict[key]
+
+    # Debug: Check the final input for prediction
+    print("Final input for prediction:", default_recs)
+
     input_for_prediction = pd.DataFrame([default_recs])
     
     input_for_prediction = scaler_recs.fit_transform(input_for_prediction)
@@ -112,11 +126,22 @@ def predict_commercial():
         'MAINHT': int(data.get('mainht', 0))
     }
 
+    # Debug: Check what is being received in the request
+    print("Received data:", data)
+
+    # Debug: Check if the parameters are correctly mapped to data_dict
+    print("Mapped data_dict:", data_dict)
+
     for key in default_cbecs:
         if key in data_dict:
-            default_recs[key] = data_dict[key]
-    input_for_prediction = pd.DataFrame([default_cbecs])
+            default_cbecs[key] = data_dict[key]
     
+    
+    # Debug: Check the final input for prediction
+    print("Final input for prediction:", default_recs)
+
+    input_for_prediction = pd.DataFrame([default_cbecs])
+
     input_for_prediction = scaler_cbecs.fit_transform(input_for_prediction)
     predictions = model_cbecs.predict(input_for_prediction)[1]
     predictions = scaler_y_cbecs.inverse_transform(predictions)
