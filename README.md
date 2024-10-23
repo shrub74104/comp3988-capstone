@@ -6,13 +6,21 @@ To achieve this, we begin by cleaning datasets such as CBECS and RECS, training 
 
 ## system specification ##
 All scripts are ran under the envrioments:
+
 OS WSL 2
+
 Python Version Python 3.10
+
 Numpy Version 1.26.4
+
 Pandas Version 2.2.1
+
 Tensorflow Version 2.16.1
+
 Processor AMD Ryzen 7 7800X3D 8-Core Processor 4.20 GHz
+
 RAM 32.0 GB DDR4
+
 GPU RTX 3070
 ## Running the models##
 The notebooks for the models is in models folder. The saved_models subfolder contains saved models in h5 that is used for the webiste. The unused models is for models that is not ultimately used or experiments that have failed. To run any notebook, run by sections by ctrl enter or run all on top, use pip install for any missing libaries
