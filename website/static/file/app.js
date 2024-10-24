@@ -291,7 +291,7 @@ function saveResidentialPreset() {
     const presetData = {
         typeHousingUnit, yearMadeRange, houseSize, numPeople, stories, bedrooms, hdd65, cdd65,
             windows, typeGlass, wallType, roofType, fuelHeat, equipm, acEquipm, dishwash,
-            numFridges, numPCs, numTVs, attic, solarPanels
+            numFridges, numPCs, numTVs, attic, solarPanels, predictedEnergy
     };
 
     residentialPresets.push({ presetName: presetName, data: presetData });
