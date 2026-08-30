@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Energy Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Personal style sheet-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='file/style.css') }}">
+    <style>
+        /* Ensure footer stays at the bottom */
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .faq-page {
+            background-size: cover;
+            background-position: center;
+            flex-grow: 1; /* Ensures content grows to push the footer down */
+        }
+
+        .faq-container {
+            background-color: rgba(0, 0, 0, 0.7); /* Dark overlay to make text readable */
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 50px auto;
+            color: white;
+        }
+
+        .faq-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .faq-question {
+            cursor: pointer;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .faq-question h2 {
+            margin: 0;
+        }
+
+        /* FAQ Answer Hidden by Default */
+        .faq-answer {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Add padding between the title and the first FAQ */
+        h1 {
+            padding-bottom: 50px; /* Add more space below the title */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Include the navbar -->
+    <div id="navbar"></div>
+
+    <div class="faq-page" style="background-image: url('static/images/single_house_nature.jpg');">
+        <div class="faq-container">
+            <h1>Frequently Asked Questions</h1>
+
+            <table class="faq-table">
+                <tr> 
+                    <td class="faq-question" onclick="toggleAnswer('answer1')">
+                        <h2>What is the purpose of this website?</h2>
+                    </td>
+                </tr>
+                <tr id="answer1" class="faq-answer">
+                    <td>
+                        <p>This website is designed to help users predict energy consumption for both residential and commercial buildings using advanced AI models. By leveraging a combination of user-provided building parameters and real-world datasets such as RECS (Residential Energy Consumption Survey) and CBECS (Commercial Buildings Energy Consumption Survey), the platform offers detailed energy consumption estimates tailored to specific building characteristics.</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer2')">
+                        <h2>How do I save building presets?</h2>
+                    </td>
+                </tr>
+                <tr id="answer2" class="faq-answer">
+                    <td>
+                        <p>Once you input the parameters for your residential or commercial building and generate an energy consumption prediction, you can click the "Save Preset" button. This allows you to store the building data for future use or comparison. Saved presets are accessible from the "Load Preset" section, where you can compare different building configurations or revisit previous predictions.</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer3')">
+                        <h2>Can I compare different building types?</h2>
+                    </td>
+                </tr>
+                <tr id="answer3" class="faq-answer">
+                    <td>
+                        <p>Yes, you can save multiple building configurations—both residential and commercial—and compare their energy consumption estimates using the platform's built-in comparison tools. This feature allows for side-by-side evaluations, providing valuable insights into how different building designs, materials, and systems impact energy consumption.</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer4')">
+                        <h2>How does the AI predict energy consumption?</h2>
+                    </td>
+                </tr>
+                <tr id="answer4" class="faq-answer">
+                    <td>
+                        <p>The AI engine uses machine learning models trained on real-world datasets, including the Residential Energy Consumption Survey (RECS) for residential buildings and the Commercial Buildings Energy Consumption Survey (CBECS) for commercial properties. These models analyze the input parameters—such as building size, construction materials, heating and cooling systems, and occupancy patterns—to produce an estimate of the building's annual energy consumption.</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer5')">
+                        <h2>What input parameters are required?</h2>
+                    </td>
+                </tr>
+                <tr id="answer5" class="faq-answer">
+                    <td>
+                        <p>For residential predictions, users can input parameters like house size, number of occupants, window type, year made, and heating/cooling degree days. For commercial buildings, additional parameters include building square footage, number of floors, freestanding status, principal building activity, wall and roof construction materials, and energy systems (heating, cooling, and water heating). These inputs allow the AI model to produce a tailored prediction of energy usage.</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer6')">
+                        <h2>Is the website free to use?</h2>
+                    </td>
+                </tr>
+                <tr id="answer6" class="faq-answer">
+                    <td>
+                        <p>Yes, the website is completely free to use. Users can input building parameters, generate energy consumption predictions, and save presets without any cost. The platform is designed to promote awareness and education about building energy usage without commercial fees.</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer7')">
+                        <h2>Can I export my energy predictions?</h2>
+                    </td>
+                </tr>
+                <tr id="answer7" class="faq-answer">
+                    <td>
+                        <p>Currently, exporting predictions as files is not supported. However, you can save your building configurations as presets for easy access and comparison in the future. This allows you to return to previously saved data and compare energy predictions across different buildings or configurations.</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer8')">
+                        <h2>How accurate are the predictions?</h2>
+                    </td>
+                </tr>
+                <tr id="answer8" class="faq-answer">
+                    <td>
+                        <p>The energy consumption predictions generated by the AI models are based on real-world data and trained algorithms. While these predictions can provide valuable estimates, actual energy usage may vary depending on factors not captured in the input data, such as weather variations, building occupancy changes, and specific usage patterns.</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer9')">
+                        <h2>What types of buildings are supported?</h>
+                    </td>
+                </tr>
+                <tr id="answer9" class="faq-answer">
+                    <td>
+                        <p>The platform currently supports predictions for both residential and commercial buildings. Residential buildings include houses, apartments, and multi-family homes. Commercial predictions cover a range of buildings, such as offices, retail stores, warehouses, and healthcare facilities. Each type of building comes with its own set of input parameters for more accurate predictions.</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="faq-question" onclick="toggleAnswer('answer10')">
+                        <h2>Who can benefit from using this website?</h2>
+                    </td>
+                </tr>
+                <tr id="answer10" class="faq-answer">
+                    <td>
+                        <p>Homeowners, architects, commercial property owners, energy consultants, and sustainability experts can all benefit from using this platform. By providing accurate energy consumption estimates, the platform helps users make informed decisions regarding building design, renovation plans, and energy efficiency improvements.</p>
+                    </td>
+                </tr>
+                
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let openAnswerId = null;  // Keep track of the currently opened answer
+
+        function toggleAnswer(answerId) {
+            const currentAnswer = document.getElementById(answerId);
+
+            // If the clicked answer is already open, close it
+            if (openAnswerId === answerId) {
+                currentAnswer.style.display = 'none';
+                openAnswerId = null;
+            } else {
+                // Close the previously opened answer
+                if (openAnswerId) {
+                    document.getElementById(openAnswerId).style.display = 'none';
+                }
+
+                // Show the clicked answer
+                currentAnswer.style.display = 'table-row';
+                openAnswerId = answerId;
+            }
+        }
+    </script>
+
+    <!-- Footer at the bottom -->
+    <footer>
+        <p>&copy; 2024 Home Energy Prediction Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='file/app.js') }}"></script>
+
+</body>
+
+</html>

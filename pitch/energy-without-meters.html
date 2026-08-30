@@ -1,0 +1,745 @@
+<title>Energy Without Meters</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --bg: #f6f2ea;
+    --surface: #fffdf8;
+    --surface-2: #eee7d8;
+    --ink: #201c14;
+    --ink-soft: #4a4335;
+    --ink-mute: #7c7462;
+    --border: #e1d8c3;
+    --border-strong: #cdc0a2;
+    --accent-res: #c9812e;
+    --accent-res-ink: #7a4c14;
+    --accent-com: #0091a8;
+    --accent-com-ink: #045c69;
+    --shadow: 0 1px 2px rgba(60,45,10,.06), 0 8px 24px -12px rgba(60,45,10,.18);
+    --radius: 14px;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #15130f;
+      --surface: #1c1a15;
+      --surface-2: #262319;
+      --ink: #f3ede0;
+      --ink-soft: #cbc0a9;
+      --ink-mute: #938971;
+      --border: #35301f;
+      --border-strong: #453f28;
+      --accent-res: #d99843;
+      --accent-res-ink: #f0c07f;
+      --accent-com: #12a6bd;
+      --accent-com-ink: #6ddceb;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 28px -14px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #15130f;
+    --surface: #1c1a15;
+    --surface-2: #262319;
+    --ink: #f3ede0;
+    --ink-soft: #cbc0a9;
+    --ink-mute: #938971;
+    --border: #35301f;
+    --border-strong: #453f28;
+    --accent-res: #d99843;
+    --accent-res-ink: #f0c07f;
+    --accent-com: #12a6bd;
+    --accent-com-ink: #6ddceb;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 28px -14px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Public Sans', -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  ::selection{ background: var(--accent-res); color: #1a1207; }
+
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  h1,h2,h3{
+    font-family: 'Zilla Slab', Georgia, serif;
+    text-wrap: balance;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow{
+    font-family: 'Space Mono', 'SFMono-Regular', monospace;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before{
+    content: "";
+    width: 22px; height: 1.5px;
+    background: var(--accent-res);
+    display: inline-block;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 88px 0 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1{
+    font-size: clamp(34px, 4.6vw, 54px);
+    font-weight: 700;
+    line-height: 1.06;
+    margin-top: 18px;
+    max-width: 15ch;
+  }
+  .hero h1 em{
+    font-style: normal;
+    background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--accent-res) 35%, transparent) 62%);
+  }
+  .hero-sub{
+    margin-top: 22px;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 56ch;
+  }
+  .hero-meta{
+    margin-top: 32px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-family: 'Space Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-mute);
+  }
+  .hero-meta span b{ color: var(--ink-soft); font-weight: 600;}
+
+  /* ---------- KPI row ---------- */
+  .kpis{
+    padding: 56px 0 8px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 40px;
+  }
+  .kpi{
+    background: var(--surface);
+    padding: 26px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .kpi .num{
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .kpi .num small{ font-size: 15px; color: var(--ink-mute); font-weight: 400; }
+  .kpi .label{ font-size: 13.5px; color: var(--ink-soft); }
+  .kpi .sub{ font-size: 12px; color: var(--ink-mute); margin-top: -2px;}
+  .kpi.res .num{ color: var(--accent-res-ink); }
+  .kpi.com .num{ color: var(--accent-com-ink); }
+
+  section{ padding: 76px 0; }
+  section + section{ border-top: 1px solid var(--border); }
+
+  .section-head{ max-width: 62ch; }
+  .section-head h2{
+    font-size: clamp(24px, 2.6vw, 30px);
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  .section-head p{
+    color: var(--ink-soft);
+    margin-top: 12px;
+    font-size: 15.5px;
+  }
+
+  /* ---------- Chart ---------- */
+  .chart-card{
+    margin-top: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 30px 20px;
+  }
+  .chart-topbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .chart-title{ font-family:'Zilla Slab', serif; font-weight: 600; font-size: 17px;}
+  .chart-title span{ display:block; font-family:'Public Sans',sans-serif; font-weight: 400; font-size: 12.5px; color: var(--ink-mute); margin-top: 3px;}
+  .legend{ display: flex; gap: 18px; font-size: 12.5px; color: var(--ink-soft); }
+  .legend i{ width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+  .legend .res i{ background: var(--accent-res); }
+  .legend .com i{ background: var(--accent-com); }
+
+  .plot{
+    position: relative;
+    margin-top: 18px;
+    padding-left: 34px;
+  }
+  .gridlines{
+    position: absolute;
+    left: 34px; right: 0; top: 0; bottom: 26px;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .gridlines i{
+    display:block;
+    border-top: 1px dashed var(--border-strong);
+    height: 0;
+  }
+  .gridlines .y-lab{
+    position: absolute;
+    left: -34px;
+    transform: translateY(-6px);
+    font-family: 'Space Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-mute);
+    width: 28px;
+    text-align: right;
+  }
+
+  .groups{
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: end;
+    height: 260px;
+    padding-bottom: 26px;
+    gap: 10px;
+  }
+  .group{
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    height: 100%;
+    position: relative;
+  }
+  .group .gname{
+    position: absolute;
+    bottom: -24px; left: 0; right: 0;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .bar-col{
+    width: 30px;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: flex-end;
+    height: 100%;
+    position: relative;
+  }
+  .bar{
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    transition: filter .15s ease;
+  }
+  .bar.res{ background: var(--accent-res); }
+  .bar.com{ background: var(--accent-com); }
+  .bar:hover{ filter: brightness(1.08); }
+  .whisker{
+    position: absolute;
+    left: 50%;
+    width: 10px;
+    margin-left: -5px;
+    border-left: 1.5px solid var(--ink);
+    border-right: 1.5px solid var(--ink);
+    border-top: 1.5px solid var(--ink);
+    opacity: .55;
+  }
+  .val{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .badge-deploy{
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--bg);
+    font-family: 'Space Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .badge-deploy::after{
+    content:"";
+    position:absolute; left:50%; bottom:-4px; transform: translateX(-50%);
+    width:0;height:0;
+    border-left:4px solid transparent; border-right:4px solid transparent;
+    border-top:4px solid var(--ink);
+  }
+
+  .tooltip{
+    position: fixed;
+    pointer-events: none;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12px;
+    font-family: 'Public Sans', sans-serif;
+    padding: 8px 10px;
+    border-radius: 8px;
+    line-height: 1.45;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 10px));
+    transition: opacity .1s ease;
+    z-index: 20;
+    max-width: 220px;
+  }
+  .tooltip.show{ opacity: 1; }
+  .tooltip b{ font-family:'Space Mono', monospace; }
+
+  .chart-foot{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+  .table-toggle{
+    background: none;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-soft);
+    font-family: 'Public Sans', sans-serif;
+    font-size: 12px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+  .table-toggle:hover{ border-color: var(--ink-mute); color: var(--ink); }
+  .table-toggle:focus-visible, a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent-com);
+    outline-offset: 2px;
+  }
+
+  .data-table{
+    margin-top: 18px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    overflow-x: auto;
+  }
+  .data-table[hidden]{ display: none; }
+  table{ border-collapse: collapse; width: 100%; font-size: 13px; }
+  th,td{ text-align: left; padding: 8px 14px 8px 0; white-space: nowrap; }
+  thead th{ color: var(--ink-mute); font-weight: 500; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--border); }
+  tbody td{ font-family: 'Space Mono', monospace; font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--border); }
+  tbody td:first-child{ font-family:'Public Sans',sans-serif; }
+  tbody tr.deployed td{ color: var(--ink); font-weight: 600; }
+
+  /* ---------- How it works ---------- */
+  .steps{
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .step{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+  }
+  .step .n{
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-com-ink);
+    letter-spacing: .06em;
+  }
+  .step h3{
+    font-size: 17px;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  .step p{
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .step svg{ margin-top: 14px; opacity: .9; }
+  .step-arrow{
+    display:flex; align-items:center; justify-content:center;
+    color: var(--ink-mute);
+  }
+
+  /* ---------- Use cases ---------- */
+  .uses{
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .use{ padding-right: 8px; }
+  .use .k{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .use h3{ font-size: 16.5px; font-weight: 600; margin-top: 8px; }
+  .use p{ font-size: 13.5px; color: var(--ink-soft); margin-top: 8px; }
+
+  /* ---------- Close ---------- */
+  .close{
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: var(--radius);
+    padding: 48px 44px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .close h2{ color: var(--bg); font-size: clamp(22px,2.6vw,28px); max-width: 20ch; }
+  .close p{ color: color-mix(in srgb, var(--bg) 70%, transparent); margin-top: 10px; max-width: 42ch; font-size: 14.5px; }
+  .close .cta{
+    background: var(--accent-res);
+    color: #241505;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px -8px rgba(0,0,0,.5);
+  }
+
+  footer{
+    padding: 34px 0 60px;
+    font-size: 12px;
+    color: var(--ink-mute);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 760px){
+    .kpis{ grid-template-columns: repeat(2,1fr); }
+    .steps, .uses{ grid-template-columns: 1fr; }
+    .groups{ grid-template-columns: repeat(4,1fr); gap: 4px; }
+    .bar-col{ width: 22px; }
+    .close{ flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Building Energy AI &middot; Executive Briefing</div>
+    <h1>Estimate a building&rsquo;s electricity load <em>before</em> a meter ever runs.</h1>
+    <p class="hero-sub">Two neural networks, trained on national residential and commercial building surveys, turn a short profile of a building&mdash;size, age, systems, climate&mdash;into a kilowatt-hour estimate in real time. No smart-meter history. No energy-simulation software. No site visit.</p>
+    <div class="hero-meta">
+      <span>Trained on <b>RECS 2020</b> &amp; <b>CBECS 2012</b> &mdash; U.S. national building surveys</span>
+      <span>Deployed model &mdash; <b>multilayer perceptron</b></span>
+      <span>Validated with <b>5&#8209;fold cross-validation</b></span>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi res">
+      <div class="num">0.77 <small>R&sup2;</small></div>
+      <div class="label">Residential model fit</div>
+      <div class="sub">RECS 2020, 5-fold CV</div>
+    </div>
+    <div class="kpi com">
+      <div class="num">0.88 <small>R&sup2;</small></div>
+      <div class="label">Commercial model fit</div>
+      <div class="sub">CBECS 2012, 5-fold CV</div>
+    </div>
+    <div class="kpi">
+      <div class="num">2</div>
+      <div class="label">National survey datasets</div>
+      <div class="sub">U.S. DOE/EIA &mdash; residential &amp; commercial</div>
+    </div>
+    <div class="kpi">
+      <div class="num">&lt;1<small>s</small></div>
+      <div class="label">Time to prediction</div>
+      <div class="sub">real-time inference, no simulation run</div>
+    </div>
+  </div>
+
+  <section id="evidence">
+    <div class="section-head">
+      <div class="eyebrow">The evaluation</div>
+      <h2>We tested four model families before choosing one to ship.</h2>
+      <p>Transformers, MLPs, gradient-boosted trees, and support-vector regressors were each trained and cross-validated on both surveys. The multilayer perceptron went to production: it is the strongest performer on commercial buildings outright, and close to the ceiling on residential &mdash; at a fraction of the inference cost of a transformer.</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-topbar">
+        <div class="chart-title">Model fit by architecture<span>Coefficient of determination (R&sup2;), higher is better &middot; whiskers show cross-validation spread</span></div>
+        <div class="legend">
+          <span class="res"><i></i>Residential &middot; RECS 2020</span>
+          <span class="com"><i></i>Commercial &middot; CBECS 2012</span>
+        </div>
+      </div>
+
+      <div class="plot">
+        <div class="gridlines">
+          <i><span class="y-lab">1.0</span></i>
+          <i><span class="y-lab">0.8</span></i>
+          <i><span class="y-lab">0.6</span></i>
+          <i><span class="y-lab">0.4</span></i>
+          <i><span class="y-lab">0.2</span></i>
+          <i><span class="y-lab">0</span></i>
+        </div>
+        <div class="groups" id="groups"></div>
+      </div>
+
+      <div class="chart-foot">
+        <span>Source: capstone final report, Fig. 10 &mdash; five-fold cross-validated R&sup2; per architecture.</span>
+        <button class="table-toggle" id="tableToggle" aria-expanded="false" aria-controls="dataTable">View as table</button>
+      </div>
+
+      <div class="data-table" id="dataTable" hidden>
+        <table>
+          <thead>
+            <tr><th>Architecture</th><th>Residential R&sup2;</th><th>&plusmn;</th><th>Commercial R&sup2;</th><th>&plusmn;</th></tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>Three inputs to an answer &mdash; no instrumentation required.</h2>
+      <p>The same short set of building attributes a facilities team already has on file is enough to produce an estimate, because the model has already learned consumption patterns from tens of thousands of surveyed buildings.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">01 &mdash; INPUT</div>
+        <h3>Describe the building</h3>
+        <p>Square footage, year built, wall and roof construction, heating/cooling equipment, occupancy &mdash; the same fields on a building fact sheet.</p>
+        <svg width="40" height="28" viewBox="0 0 40 28" fill="none"><rect x="1" y="6" width="24" height="20" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M1 12h24M9 6v20" stroke="currentColor" stroke-width="1.6"/><path d="M29 6l10 4v16l-10 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="step">
+        <div class="n">02 &mdash; MODEL</div>
+        <h3>Survey-trained network scores it</h3>
+        <p>An MLP trained on RECS 2020 or CBECS 2012 places the building against tens of thousands of real, surveyed peers.</p>
+        <svg width="52" height="28" viewBox="0 0 52 28" fill="none">
+          <circle cx="6" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="14" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="22" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="26" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="26" cy="18" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="46" cy="14" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <g stroke="currentColor" stroke-width="1" opacity=".55">
+            <path d="M9 6L23 10M9 6L23 18M9 14L23 10M9 14L23 18M9 22L23 10M9 22L23 18"/>
+            <path d="M29 10L43 14M29 18L43 14"/>
+          </g>
+        </svg>
+      </div>
+      <div class="step">
+        <div class="n">03 &mdash; OUTPUT</div>
+        <h3>Annual kWh, instantly</h3>
+        <p>A single predicted energy figure returns in under a second &mdash; ready to drop into a portfolio comparison or a retrofit business case.</p>
+        <svg width="44" height="28" viewBox="0 0 44 28" fill="none"><path d="M15 1L2 16h9l-2 11 15-17h-9l2-9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="uses">
+    <div class="section-head">
+      <div class="eyebrow">Why it matters</div>
+      <h2>Screen a portfolio before you fund a single audit.</h2>
+      <p>A prediction that takes a second and needs no site visit changes who can be screened, and how early.</p>
+    </div>
+    <div class="uses">
+      <div class="use">
+        <div class="k">Portfolio &amp; facilities</div>
+        <h3>Rank buildings before auditing them</h3>
+        <p>Screen every property in a portfolio for likely consumption first, and send metering budget to the ones the model flags as outliers.</p>
+      </div>
+      <div class="use">
+        <div class="k">Retrofit &amp; capex planning</div>
+        <h3>Compare renovation scenarios in seconds</h3>
+        <p>Change wall type, glazing, or HVAC on paper and see the predicted kWh shift &mdash; before committing capital to any of it.</p>
+      </div>
+      <div class="use">
+        <div class="k">New development</div>
+        <h3>Estimate load before the building exists</h3>
+        <p>Feed in planned specifications at design stage to get a consumption baseline months ahead of commissioning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="close">
+    <div class="close">
+      <div>
+        <h2>Two production-ready models, evaluated and benchmarked.</h2>
+        <p>The residential and commercial predictors are trained, cross-validated, and already serving estimates through a working web app. The next step is putting them in front of a real portfolio.</p>
+      </div>
+      <div class="cta">Let&rsquo;s scope a pilot &rarr;</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Building Energy Prediction &mdash; capstone research project</span>
+    <span>Models: RECS 2020 (residential) &middot; CBECS 2012 (commercial) &middot; MLP, 5-fold cross-validated</span>
+  </footer>
+
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+(function(){
+  var data = [
+    { name: 'Transformer', res: 0.8510, resErr: 0.0052, com: 0.878, comErr: 0.0154, deployed: false },
+    { name: 'MLP',         res: 0.7749, resErr: 0.0779, com: 0.883, comErr: 0.0165, deployed: true  },
+    { name: 'XGBoost',     res: 0.5802, resErr: 0.2439, com: 0.767, comErr: 0.0245, deployed: false },
+    { name: 'SVM',         res: 0.1326, resErr: 0.0201, com: 0.462, comErr: 0.0124, deployed: false }
+  ];
+
+  var plotH = 260 - 26; // groups height minus bottom label pad, matches CSS .groups height/padding
+  var groupsEl = document.getElementById('groups');
+  var tooltip = document.getElementById('tooltip');
+  var tbody = document.getElementById('tableBody');
+
+  function pct(v){ return (v * 100).toFixed(0) + '%'; }
+  function fixed(v){ return v.toFixed(3); }
+
+  data.forEach(function(d){
+    var group = document.createElement('div');
+    group.className = 'group';
+
+    [['res','Residential (RECS 2020)', d.res, d.resErr], ['com','Commercial (CBECS 2012)', d.com, d.comErr]].forEach(function(entry){
+      var cls = entry[0], label = entry[1], val = entry[2], err = entry[3];
+      var col = document.createElement('div');
+      col.className = 'bar-col';
+
+      if (d.deployed && cls === 'res') {
+        var badge = document.createElement('div');
+        badge.className = 'badge-deploy';
+        badge.textContent = 'Deployed';
+        col.appendChild(badge);
+      }
+
+      var valEl = document.createElement('div');
+      valEl.className = 'val';
+      valEl.textContent = val.toFixed(2);
+      col.appendChild(valEl);
+
+      var barWrap = document.createElement('div');
+      barWrap.style.height = (plotH * val) + 'px';
+      barWrap.style.width = '100%';
+      barWrap.style.position = 'relative';
+
+      var bar = document.createElement('div');
+      bar.className = 'bar ' + cls;
+      bar.style.height = '100%';
+      bar.tabIndex = 0;
+      bar.setAttribute('role', 'img');
+      bar.setAttribute('aria-label', d.name + ', ' + label + ': R-squared ' + fixed(val) + ' plus or minus ' + fixed(err));
+
+      var whisker = document.createElement('div');
+      whisker.className = 'whisker';
+      var whH = plotH * err;
+      whisker.style.height = (whH * 2) + 'px';
+      whisker.style.top = (-whH) + 'px';
+      bar.appendChild(whisker);
+
+      barWrap.appendChild(bar);
+      col.appendChild(barWrap);
+      group.appendChild(col);
+
+      function show(e){
+        tooltip.innerHTML = '<b>' + d.name + '</b><br>' + label + '<br>R&sup2; ' + fixed(val) + ' &plusmn; ' + fixed(err);
+        tooltip.classList.add('show');
+        move(e);
+      }
+      function move(e){
+        tooltip.style.left = e.clientX + 'px';
+        tooltip.style.top = e.clientY + 'px';
+      }
+      function hide(){ tooltip.classList.remove('show'); }
+
+      bar.addEventListener('mousemove', move);
+      bar.addEventListener('mouseenter', show);
+      bar.addEventListener('mouseleave', hide);
+      bar.addEventListener('focus', function(e){
+        tooltip.innerHTML = '<b>' + d.name + '</b><br>' + label + '<br>R&sup2; ' + fixed(val) + ' &plusmn; ' + fixed(err);
+        var r = bar.getBoundingClientRect();
+        tooltip.style.left = (r.left + r.width/2) + 'px';
+        tooltip.style.top = r.top + 'px';
+        tooltip.classList.add('show');
+      });
+      bar.addEventListener('blur', hide);
+    });
+
+    var gname = document.createElement('div');
+    gname.className = 'gname';
+    gname.textContent = d.name;
+    group.appendChild(gname);
+
+    groupsEl.appendChild(group);
+
+    var tr = document.createElement('tr');
+    if (d.deployed) tr.className = 'deployed';
+    tr.innerHTML = '<td>' + d.name + (d.deployed ? ' (deployed)' : '') + '</td>' +
+      '<td>' + fixed(d.res) + '</td><td>' + fixed(d.resErr) + '</td>' +
+      '<td>' + fixed(d.com) + '</td><td>' + fixed(d.comErr) + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  var toggle = document.getElementById('tableToggle');
+  var table = document.getElementById('dataTable');
+  toggle.addEventListener('click', function(){
+    var hidden = table.hasAttribute('hidden');
+    if (hidden) { table.removeAttribute('hidden'); toggle.setAttribute('aria-expanded','true'); toggle.textContent = 'Hide table'; }
+    else { table.setAttribute('hidden',''); toggle.setAttribute('aria-expanded','false'); toggle.textContent = 'View as table'; }
+  });
+})();
+</script>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Energy Prediction Platform</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Personal style sheet-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='file/style.css') }}">
+</head>
+
+<body>
+    <!-- Include the navbar -->
+    <div id="navbar"></div>
+
+    <!-- Main section with background image and gray background -->
+    <div class="hero-section" style="background-image: url('{{ url_for('static', filename='/images/houses_on_hill.jpg') }}'); background-size: cover; background-position: center; height: 100vh; padding: 100px 0; display: flex; align-items: center; justify-content: center;">
+        <div class="hero-content">
+            <h1>Welcome to Our Building Energy Prediction Platform</h1>
+            <p>Discover how AI can predict your building's energy consumption.</p>
+            <a href="{{ url_for('about_page') }}" class="btn btn-primary">Learn More</a>
+        </div>
+    </div>
+    
+    
+    <div class="gray-background">
+        <div class="container">
+            <h1 class="my-4">Predict Your Building Energy Consumption!</h1>
+    
+            <!-- Prediction Mode -->
+            <div class="btn-group mb-3" role="group" aria-label="Prediction Mode">
+                <button type="button" id="residentialButton" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Residential prediction for homes." onclick="toggleCommercial(false)">Residential</button>
+                <button type="button" id="commercialButton" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="Commercial prediction for buildings." onclick="toggleCommercial(true)">Commercial</button>
+            </div>
+    
+            <form id="residentialForm">
+                <!-- Residential Parameters -->
+                <h3>Residential Prediction</h3>
+
+                <div class="mb-3">
+                    <label for="typeHousingUnitResidential" class="form-label">Type of Housing Unit</label>
+                    <select class="form-select" id="typeHousingUnitResidential" required>
+                        <option value="1">Mobile home</option>
+                        <option value="2">Single-family house detached from any other house</option>
+                        <option value="3">Single-family house attached to one or more other houses (for example: duplex, row house, or townhome)</option>
+                        <option value="4">Apartment in a building with 2 to 4 units</option>
+                        <option value="5">Apartment in a building with 5 or more units</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="yearMadeRangeResidential" class="form-label">Year Range When Housing Unit Was Built</label>
+                    <select class="form-select" id="yearMadeRangeResidential" required>
+                        <option value="1">Before 1950</option>
+                        <option value="2">1950 to 1959</option>
+                        <option value="3">1960 to 1969</option>
+                        <option value="4">1970 to 1979</option>
+                        <option value="5">1980 to 1989</option>
+                        <option value="6">1990 to 1999</option>
+                        <option value="7">2000 to 2009</option>
+                        <option value="8">2010 to 2015</option>
+                        <option value="9">2016 to 2024</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="sqftResidential" class="form-label">Total Square Meters</label>
+                    <input type="number" class="form-control" id="sqftResidential" required min="25" max="1450">
+                </div>
+
+                <div class="mb-3">
+                    <label for="householdSizeResidential" class="form-label">Household Size (How many people live in the house?)</label>
+                    <input type="number" class="form-control" id="householdSizeResidential" required min="1" max="7">
+                </div>
+
+                <div class="mb-3">
+                    <label for="storiesResidential" class="form-label">Number of Stories in a Single-Family Home</label>
+                    <select class="form-select" id="storiesResidential" required>
+                        <option value="1">One story</option>
+                        <option value="2">Two stories</option>
+                        <option value="3">Three stories</option>
+                        <option value="4">Four or more stories</option>
+                        <option value="5">Split-level</option>
+                        <option value="-2">Not applicable</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="bedroomsResidential" class="form-label">Number of Bedrooms</label>
+                    <select class="form-select" id="bedroomsResidential" required>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="hdd65Residential" class="form-label">Heating Degree Days (HDD65) (How many days in a year is heating required?)</label>
+                    <input type="number" class="form-control" id="hdd65Residential" required min="0" max="365">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="cdd65Residential" class="form-label">Cooling Degree Days (CDD65) (How many days in a year is cooling required?)</label>
+                    <input type="number" class="form-control" id="cdd65Residential" required min="0" max="365">
+                </div>
+
+                <div class="mb-3">
+                    <label for="numWindowsResidential" class="form-label">Number of Windows</label>
+                    <select class="form-select" id="numWindowsResidential" required>
+                        <option value="1">1 or 2 windows</option>
+                        <option value="2">3 to 5 windows</option>
+                        <option value="3">6 to 9 windows</option>
+                        <option value="4">10 to 15 windows</option>
+                        <option value="5">16 to 19 windows</option>
+                        <option value="6">20 to 29 windows</option>
+                        <option value="7">30 or more windows</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="typeGlassResidential" class="form-label">Type of Glass in Most Windows</label>
+                    <select class="form-select" id="typeGlassResidential" required>
+                        <option value="1">Single-pane glass</option>
+                        <option value="2">Double-pane glass</option>
+                        <option value="3">Triple-pane glass</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="wallTypeResidential" class="form-label">Major Outside Wall Material</label>
+                    <select class="form-select" id="wallTypeResidential" required>
+                        <option value="1">Brick</option>
+                        <option value="2">Wood</option>
+                        <option value="3">Siding (aluminum, fiber cement, vinyl, or steel)</option>
+                        <option value="4">Stucco</option>
+                        <option value="5">Shingle (composition)</option>
+                        <option value="6">Stone</option>
+                        <option value="7">Concrete block</option>
+                        <option value="99">Other</option>
+                    </select>
+                </div>
+                
+                
+                <div class="mb-3">
+                    <label for="roofTypeResidential" class="form-label">Major Roofing Material</label>
+                    <select class="form-select" id="roofTypeResidential" required>
+                        <option value="1">Ceramic or clay tiles</option>
+                        <option value="2">Wood shingles/shakes</option>
+                        <option value="3">Metal</option>
+                        <option value="4">Slate or synthetic slate</option>
+                        <option value="5">Shingles (composition or asphalt)</option>
+                        <option value="6">Concrete tiles</option>
+                        <option value="99">Other</option>
+                        <option value="-2">Not applicable</option>
+                    </select>
+                </div>
+                
+                
+                <div class="mb-3">
+                    <label for="fuelHeatResidential" class="form-label">Main Space Heating Fuel</label>
+                    <select class="form-select" id="fuelHeatResidential" required>
+                        <option value="5">Electricity</option>
+                        <option value="1">Natural gas from underground pipes</option>
+                        <option value="2">Propane (bottled gas)</option>
+                        <option value="3">Fuel oil</option>
+                        <option value="7">Wood or pellets</option>
+                        <option value="99">Other</option>
+                        <option value="-2">Not applicable</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="equipmResidential" class="form-label">Main Space Heating Equipment Type</label>
+                    <select class="form-select" id="equipmResidential" required>
+                        <option value="3">Central furnace</option>
+                        <option value="2">Steam or hot water system with radiators or pipes</option>
+                        <option value="4">Central heat pump</option>
+                        <option value="13">Ductless heat pump, also known as a “mini-split”</option>
+                        <option value="5">Built-in electric units installed in walls, ceilings, baseboards, or floors</option>
+                        <option value="7">Built-in room heater burning gas or oil</option>
+                        <option value="8">Wood or pellet stove</option>
+                        <option value="10">Portable electric heaters</option>
+                        <option value="99">Other</option>
+                        <option value="-2">Not applicable</option>
+                    </select>
+                </div>                
+            
+                
+                <div class="mb-3">
+                    <label for="acEquipmResidential" class="form-label">Main Air Conditioning Equipment Type</label>
+                    <select class="form-select" id="acEquipmResidential" required>
+                        <option value="1">Central air conditioner (includes central heat pump)</option>
+                        <option value="3">Ductless heat pump, also known as a “mini-split”</option>
+                        <option value="4">Window or wall air conditioner</option>
+                        <option value="5">Portable air conditioner</option>
+                        <option value="6">Evaporative or swamp cooler</option>
+                        <option value="-2">Not applicable</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="dishwashResidential" class="form-label">Has Dishwasher</label>
+                    <select class="form-select" id="dishwashResidential" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                
+                
+                <div class="mb-3">
+                    <label for="numFrigResidential" class="form-label">Number of Refrigerators</label>
+                    <input type="number" class="form-control" id="numFrigResidential" required min="0" max="9">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="numPCResidential" class="form-label">Number of Personal Computers</label>
+                    <input type="number" class="form-control" id="numPCResidential" required min="0" max="8">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="numTVResidential" class="form-label">Number of Televisions</label>
+                    <input type="number" class="form-control" id="numTVResidential" required min="0" max="14">
+                </div>
+                    
+                <div class="mb-3">
+                    <label for="atticResidential" class="form-label">Attic?</label>
+                    <select class="form-select" id="atticResidential" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="solarPanelsResidential" class="form-label">Solar Panels?</label>
+                    <select class="form-select" id="solarPanelsResidential" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+            
+                <button type="submit" class="btn btn-primary">Predict Energy Consumption</button>
+                <button type="button" id="clearAllResidentialButton" class="btn btn-secondary">Clear All</button>
+            
+                <!-- Display Prediction Result-->
+                <div id="residentialResult" class="mt-3 p-2"></div> <!-- This is where the energy prediction is displayed -->
+                
+                <!-- Preset Section -->
+                <div class="preset-box mt-4 p-3">
+                    <h4>Manage Your Residential Building Presets</h4>
+            
+                    <div class="my-3">
+                        <label for="presetNameResidential" class="form-label">Preset Name:</label>
+                        <input type="text" id="presetNameResidential" class="form-control form-control-sm" placeholder="Enter preset name" style="width: 200px;">
+                    </div>
+            
+                    <button type="button" id="savePresetResidentialButton" class="btn btn-success btn-sm">Save Preset</button>
+            
+                    <div class="my-3">
+                        <label for="presetSelectResidential" class="form-label">Load Preset:</label>
+                        <select id="presetSelectResidential" class="form-select form-select-sm" style="width: 200px;">
+                            <option value="">Select a preset</option>
+                        </select>
+                    </div>
+            
+                    <div class="mt-4">
+                        <h4>Preset Summary</h4>
+                        <table class="table table-bordered" id="presetSummaryTableResidential">
+                            <thead>
+                                <tr>
+                                    <th>Preset Name</th>
+                                    <th>Predicted Energy Consumption (kWh)</th>
+                                    <th>Actions</th> <!-- New column for edit action -->
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+            
+                    <div class="mt-2">
+                        <button type="button" id="deleteAllPresetsResidentialButton" class="btn btn-danger btn-sm">Delete All Presets</button>
+                    </div>
+            
+                    <!-- Include Chart.js -->
+                    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            
+                    <!-- Bar Chart Canvas -->
+                    <div class="mt-4">
+                        <h4>Energy Consumption Comparison</h4>
+                        <canvas id="energyBarChartResidential"></canvas>
+                    </div>
+                </div>
+            </form>
+            
+            <form id="commercialForm" style="display:none;">
+                <!-- Commercial Parameters -->
+                <h3>Commercial Prediction</h3>
+            
+                <div class="mb-3">
+                    <label for="freestnCommercial" class="form-label">Freestanding Building</label>
+                    <select class="form-select" id="freestnCommercial" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="sqftCommercial" class="form-label">Square Footage (sq ft)</label>
+                    <input type="number" class="form-control" id="sqftCommercial" required min="1001" max="1500000">
+                </div>
+            
+                <div class="mb-3">
+                    <label for="nfloorCommercial" class="form-label">Number of Floors</label>
+                    <input type="number" class="form-control" id="nfloorCommercial" required min="1" max="25">
+                </div>
+                        
+                <div class="mb-3">
+                    <label for="cendivCommercial" class="form-label">U.S.A. Census Division, adapt based on your climate zone.</label>
+                    <select class="form-select" id="cendivCommercial" required>
+                        <option value="1">New England</option>
+                        <option value="2">Middle Atlantic</option>
+                        <option value="3">East North Central</option>
+                        <option value="4">West North Central</option>
+                        <option value="5">South Atlantic</option>
+                        <option value="6">East South Central</option>
+                        <option value="7">West South Central</option>
+                        <option value="8">Mountain</option>
+                        <option value="9">Pacific</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="pbaCommercial" class="form-label">Principal Building Activity</label>
+                    <select class="form-select" id="pbaCommercial" required>
+                        <option value="01">Vacant</option>
+                        <option value="02">Office</option>
+                        <option value="04">Laboratory</option>
+                        <option value="05">Nonrefrigerated warehouse</option>
+                        <option value="06">Food sales</option>
+                        <option value="07">Public order and safety</option>
+                        <option value="08">Outpatient health care</option>
+                        <option value="11">Refrigerated warehouse</option>
+                        <option value="12">Religious worship</option>
+                        <option value="13">Public assembly</option>
+                        <option value="14">Education</option>
+                        <option value="15">Food service</option>
+                        <option value="16">Inpatient health care</option>
+                        <option value="17">Nursing</option>
+                        <option value="18">Lodging</option>
+                        <option value="23">Strip shopping mall</option>
+                        <option value="24">Enclosed mall</option>
+                        <option value="25">Retail other than mall</option>
+                        <option value="26">Service</option>
+                        <option value="91">Other</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="yrconCommercial" class="form-label">Year of Construction</label>
+                    <input type="number" class="form-control" id="yrconCommercial" required min="1946" max="2012">
+                </div>
+            
+                <div class="mb-3">
+                    <label for="ht1Commercial" class="form-label">Energy Used for Main Heating (HT1)</label>
+                    <select class="form-select" id="ht1Commercial" required>
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="coolCommercial" class="form-label">Energy Used for Cooling (COOL)</label>
+                    <select class="form-select" id="coolCommercial" required>
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="watrCommercial" class="form-label">Energy Used for Water Heating (WATR)</label>
+                    <select class="form-select" id="watrCommercial" required>
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="wlcnsCommercial" class="form-label">Wall Construction Material (WLCNS)</label>
+                    <select class="form-select" id="wlcnsCommercial">
+                        <option value="1">Brick</option>
+                        <option value="2">Pre-cast concrete</option>
+                        <option value="9">Other</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="rfcnsCommercial" class="form-label">Roof Construction Material (RFCNS)</label>
+                    <select class="form-select" id="rfcnsCommercial">
+                        <option value="1">Built-up</option>
+                        <option value="2">Slate</option>
+                        <option value="9">Other</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="rfcoolCommercial" class="form-label">Cool Roof Materials (RFCOOL)</label>
+                    <select class="form-select" id="rfcoolCommercial">
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="rftiltCommercial" class="form-label">Roof Tilt (RFTILT)</label>
+                    <select class="form-select" id="rftiltCommercial">
+                        <option value="1">Flat</option>
+                        <option value="2">Shallow pitch</option>
+                        <option value="3">Steeper pitch</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="glsspcCommercial" class="form-label">Percent Exterior Glass (GLSSPC)</label>
+                    <select class="form-select" id="glsspcCommercial">
+                        <option value="1">1% or less</option>
+                        <option value="2">2% to 10%</option>
+                        <option value="6">76% to 100%</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="eqglssCommercial" class="form-label">Equal Glass on All Sides (EQGLSS)</label>
+                    <select class="form-select" id="eqglssCommercial">
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="flceilhtCommercial" class="form-label">Floor to Ceiling Height (FLCEILHT)</label>
+                    <input type="number" class="form-control" id="flceilhtCommercial" min="6" max="50">
+                </div>
+            
+                <div class="mb-3">
+                    <label for="renovCommercial" class="form-label">Renovation (RENOV)</label>
+                    <select class="form-select" id="renovCommercial">
+                        <option value="1">Yes</option>
+                        <option value="2">No</option>
+                    </select>
+                </div>
+            
+                <div class="mb-3">
+                    <label for="mainhtCommercial" class="form-label">Main Heating Equipment (MAINHT)</label>
+                    <select class="form-select" id="mainhtCommercial">
+                        <option value="1">Furnaces</option>
+                        <option value="2">Packaged unit</option>
+                        <option value="7">Other</option>
+                    </select>
+                </div>
+
+                
+                <button type="submit" class="btn btn-primary">Predict Energy Consumption</button>
+                <button type="button" id="clearAllCommercialButton" class="btn btn-secondary">Clear All</button>
+            
+                <!-- Display Prediction Result-->
+                <div id="commercialResult" class="mt-3 p-2"></div> <!-- This is where the energy prediction is displayed -->
+            
+                <!-- Preset Section -->
+                <div class="preset-box mt-4 p-3">
+                    <h4>Manage Your Commercial Building Presets</h4>
+            
+                    <div class="my-3">
+                        <label for="presetNameCommercial" class="form-label">Preset Name:</label>
+                        <input type="text" id="presetNameCommercial" class="form-control form-control-sm" placeholder="Enter preset name" style="width: 200px;">
+                    </div>
+            
+                    <button type="button" id="savePresetCommercialButton" class="btn btn-success btn-sm">Save Preset</button>
+            
+                    <div class="my-3">
+                        <label for="presetSelectCommercial" class="form-label">Load Preset:</label>
+                        <select id="presetSelectCommercial" class="form-select form-select-sm" style="width: 200px;">
+                            <option value="">Select a preset</option>
+                        </select>
+                    </div>
+            
+                    <div class="mt-4">
+                        <h4>Preset Summary</h4>
+                        <table class="table table-bordered" id="presetSummaryTableCommercial">
+                            <thead>
+                                <tr>
+                                    <th>Preset Name</th>
+                                    <th>Predicted Energy Consumption (kWh)</th>
+                                    <th>Actions</th> <!-- New column for edit action -->
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+            
+                    <div class="mt-2">
+                        <button type="button" id="deleteAllPresetsCommercialButton" class="btn btn-danger btn-sm">Delete All Presets</button>
+                    </div>
+            
+                    <!-- Include Chart.js -->
+                    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            
+                    <!-- Bar Chart Canvas -->
+                    <div class="mt-4">
+                        <h4>Energy Consumption Comparison</h4>
+                        <canvas id="energyBarChartCommercial"></canvas>
+                    </div>
+                </div>
+            </form>
+            
+            
+            
+            
+            
+            <!-- Disclaimer Section -->
+            <footer class="bg-light text-center text-lg-start mt-5">
+                <div class="text-center p-3" style="background-color: rgba(31, 98, 221, 0.98);">
+                    <p class="mb-1"><strong>Disclaimer:</strong> This is a non-profit project aimed at promoting awareness and research in energy consumption prediction.</p>
+                    <p class="mb-1">The information and tools provided on this website are for educational purposes only and should not be used for commercial gain.</p>
+                    <p class="mb-1">All donations go directly towards maintaining and improving the project. We do not generate any personal or commercial profit from this work.</p>
+                </div>
+            </footer>        
+        </div> 
+    </div>
+    
+
+    
+
+    <!-- Include the footer -->
+    <div id="footer"></div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='file/app.js') }}"></script>
+
+
+    <!-- Initialize tooltips -->
+    <script>
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+
+</body>
+</html>

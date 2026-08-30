@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | Energy Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Personal style sheet-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='file/style.css') }}">
+
+    <style>
+        /* Set the background image */
+        body {
+            background-image: url('{{ url_for('static', filename='images/donate.jpg') }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: white; /* White text for contrast */
+        }
+
+        /* Flexbox wrapper to center the content vertically */
+        .content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh; /* Take up most of the screen height */
+        }
+
+        /* Style the container to make the content more readable and center it */
+        .container {
+            background-color: rgba(0, 0, 0, 0.6); /* Dark semi-transparent background */
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center; /* Center text inside the container */
+        }
+
+        /* Style the headings */
+        h1 {
+            font-size: 3.5rem; /* Larger heading */
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(179, 231, 255, 0.7); /* Add shadow for better readability */
+            margin-bottom: 30px; /* Add space below the heading */
+        }
+
+        h4 {
+            font-size: 2.5rem; /* Increase subheading size */
+            margin-top: 40px;
+        }
+
+        /* Style the paragraph text */
+        p {
+            font-size: 1.8rem; /* Larger font size for readability */
+            line-height: 1.8;  /* Increase line spacing */
+            color: white;
+            text-shadow: 2px 2px 8px rgba(179, 231, 255, 0.7); /* Add shadow for better readability */
+
+        }
+
+        /* Style the button */
+        .btn-primary {
+            font-size: 1.6rem;
+            padding: 15px 30px;
+        }
+
+        /* Link styling */
+        a {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Include the navbar -->
+    <div id="navbar"></div>
+
+    <!-- Content Wrapper for Flexbox Centering -->
+    <div class="content-wrapper">
+        <!-- Donation Content -->
+        <div class="container">
+            <h1>Support Our Energy Prediction Project</h1>
+            <p>We are dedicated to improving energy efficiency and reducing energy consumption in homes. Your contributions help us keep this project running and expand it to reach more people. Any amount is appreciated!</p>
+
+            <form action="https://www.paypal.com/donate" method="post" target="_top">
+                <input type="hidden" name="hosted_button_id" value="YOUR_PAYPAL_BUTTON_ID">
+                <button type="submit" class="btn btn-primary">Donate via PayPal</button>
+            </form>
+
+            <p>If you prefer to donate using other methods (bank transfer, crypto, etc.), please contact us at <a href="mailto:contact@energyprediction.com">contact@energyprediction.com</a>.</p>
+        </div>
+    </div>
+
+    <!-- Include the footer -->
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='file/app.js') }}"></script>
+
+</body>
+
+</html>

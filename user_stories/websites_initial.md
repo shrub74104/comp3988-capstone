@@ -1,0 +1,29 @@
+### **User Story 1: As a Homeowner**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a homeowner, I want to input details about my home (e.g., size, number of rooms, heating system) so that I can get an estimate of my energy consumption." | The form should allow users to input all necessary home details. The system should display an energy consumption estimate based on the user inputs in an easy-to-read format.   |
+
+### **User Story 2: As a First-time Visitor**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a first-time visitor, I want to learn more about how the energy prediction tool works so that I can understand its purpose before using it."                    | The About page should provide a clear explanation of how the tool works and its benefits. Users should find this information easily through the navbar and homepage link.       |
+
+### **User Story 3: As a User Looking for Help**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a user, I want to read frequently asked questions to get answers to common issues and understand how the tool works."                                           | The FAQ page should be accessible from the navbar, and it should contain common questions and answers about the tool. It should be easy to navigate and search through.         |
+
+### **User Story 4: As a Returning User**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a returning user, I want to use the tool quickly without going through a long setup, so that I can easily recheck my energy consumption predictions."            | The website should remember returning users (via cookies or session storage) and offer a quicker path to input home details or reuse previously input data for quick predictions. |
+
+### **User Story 5: As a Project Admin**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As an admin, I want to see the number of visitors and users who completed predictions, so that I can track the website's usage and impact."                         | An admin dashboard should provide metrics on website usage, including the number of visitors, number of predictions, and user interactions with different pages like FAQ or About. |
+
+### **User Story 6: As a Developer**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a developer, I want to make sure that user input is always valid and the user is informed in case no valid input is provided."                                   | The system should validate all user input fields (e.g., house size, number of rooms). If invalid input is detected, an error message should be displayed and guide the user to fix the input. |

@@ -1,0 +1,29 @@
+### **User Story 1: As a Homeowner** 
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a homeowner, I want the website to incorporate the IECL dataset columns as input features so that I can use the most relevant data for energy consumption prediction." | The form should include input fields based on the IECL dataset columns (e.g., heating system, home size, number of occupants). The system should display an energy estimate using these inputs. |
+
+### **User Story 2: As a Developer**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a developer, I want all user input data to be stored as a list so that it can be connected to the backend seamlessly."                                   | All input fields should be combined into a single list or array format before submission. The backend should be able to process this list efficiently to generate predictions. |
+
+### **User Story 3: As a Backend Engineer**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a backend engineer, I want to create an efficient backend for the website so that energy consumption results are produced quickly using the trained model." | The backend should be optimized for speed and handle incoming requests efficiently. The trained model should respond to user inputs in under 2 seconds for an optimal experience. |
+
+### **User Story 4: As a Security Expert**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a security expert, I want to ensure that all user data is securely stored and transmitted so that user privacy is maintained."  | User data should be encrypted both in storage and during transmission. The website should comply with best practices for secure data handling (e.g., HTTPS, salted hashes). |
+
+### **User Story 5: As a Returning User**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a returning user, I want my previous session data to be remembered so that I can quickly access my past results and update inputs as needed." | The system should use cookies to store user sessions. The website should automatically load previous input data if a user revisits, allowing them to make quick updates and see new predictions. |
+
+### **User Story 6: As a Developer**
+| **User Story**                                                                                                      | **Acceptance Criteria**                                                                                                                                                       |
+|--------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "As a developer, I want to make sure that user input is always valid and the user is informed in case no valid input is provided."                                   | The system should validate all user input fields (e.g., house size, number of rooms). If invalid input is detected, an error message should be displayed and guide the user to fix the input. |

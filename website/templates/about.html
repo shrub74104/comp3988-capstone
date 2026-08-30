@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Energy Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Personal style sheet-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='file/style.css') }}">
+
+</head>
+
+<body>
+    <!-- Include the navbar -->
+    <div id="navbar"></div>
+
+    <div class="about-page">
+
+        <!-- Section 1: First image with welcome text and about section -->
+        <div class="image-section" style="background-image: url('static/images/pinkblue_sky.jpg');">
+            <div class="content-container title-container">
+                <h1>Welcome to Our Building Energy Prediction Portal</h1>
+            </div>
+            <div class="content-container">
+                <h2>About Our Team</h2>
+                <p>
+                    We are a passionate group of University of Sydney students pursuing our Capstone project for our client Dr. Faham Tahmasebinia from the School of Civil Engineering. Our team has a strong background in Computer Science and Artificial Intelligence, and we are deeply committed to applying data-driven methods to solve real-world problems, specifically in predicting building energy consumption.
+                </p>
+                <p>
+                    Our main goal was to make new discoveries in this growing field, contributing to the academic research landscape through the development of innovative AI models. As part of this project, we focused on analyzing energy consumption patterns and identifying the most significant factors affecting building energy use.
+                </p>
+                <p>
+                    In addition to our research, we created this website as a byproduct to showcase the practical usability of our findings. The platform serves as a demonstration of how AI-powered tools can be used to make accurate energy predictions, offering a real-world application of our academic work. This project not only supports our research efforts but also provides a valuable tool for anyone interested in optimizing energy efficiency in their buildings.
+                </p>                
+            
+            </div>
+        </div>
+    
+        <!-- Section 2: Second image with next two sections -->
+        <div class="image-section" style="background-image: url('static/images/towers_pretty.jpg');">
+            <div class="content-container">
+                <h2>How to use our Website</h2>
+                <p> Our Home Energy Prediction Platform leverages state-of-the-art artificial intelligence models to estimate energy consumption for a wide range of residential and commercial building types. By inputting key building parameter users can quickly generate accurate energy predictions tailored to their specific building characteristics. 
+                </p> <p> The platform offers detailed input options for both residential and commercial buildings. These detailed inputs enable more precise and tailored energy consumption estimates, providing deeper insights into the energy performance of both homes and commercial properties. </p> 
+                <p> After generating a prediction, users can save their building configurations as presets. This feature allows for easy comparison between various building types, energy-saving upgrades, or renovation plans. Whether comparing residential homes or commercial properties, the platform provides valuable insights into energy efficiency. With an intuitive interface, users of all technical backgrounds can effectively navigate the platform, enabling them to make well-informed decisions about their energy usage and sustainability goals. </p>
+            </div>
+            <div class="content-container">
+                <h2>Our Motivation</h2>
+                <p>
+                    In response to the growing global concern over climate change, scientists and researchers worldwide are focusing their efforts on mitigating this critical issue. The building and construction sector is a significant contributor to global greenhouse gas emissions, accounting for approximately 37% of emissions worldwide.
+                </p>
+                <p>
+                    Our project is driven by the belief that technology, particularly artificial intelligence (AI), can play a pivotal role in addressing this challenge. The goal of our research is to explore the potential of AI in accurately predicting building energy consumption, empowering stakeholders to make informed decisions that reduce energy use and greenhouse gas emissions. Unlike traditional energy simulation models, which often rely on numerous assumptions that can reduce accuracy, AI offers a data-driven approach, providing more reliable and precise estimates.
+                </p>
+            </div>
+        </div>
+    
+        <!-- Section 3: Third image with next two sections -->
+        <div class="image-section" style="background-image: url('static/images/guy_back_city_sky.jpg');">
+            <div class="content-container">
+                <h2>Our Research Paper</h2>
+                <p>
+                    Our research focuses on the potential of incorporating survey data into AI models for building energy consumption predictions. While survey data is often overlooked due to inconsistencies in responses, we aim to demonstrate that, when properly standardized, it can significantly enhance the accuracy and reliability of energy predictions.
+                </p>
+                <p>
+                    By using data augmentation techniques and advanced preprocessing methods, we show how survey data can complement traditional datasets and improve AI model performance. This research provides valuable insights into how survey data can be a powerful resource for building energy predictions in the future.
+                </p>            </div>
+            <div class="content-container">
+                <h2>Future Plans</h2>
+                <p>
+                    As we continue to evolve our platform, our primary focus is on refining the accuracy and scalability of our AI models. We aim to expand the types of buildings and environments our models can predict, allowing for more versatile and tailored energy consumption estimates across various building designs, climates, and regions.
+                </p>
+                <p>
+                    In addition to enhancing the model, we are also planning to integrate more real-world data sources to further improve prediction accuracy. Collaborations with architects, engineers, and environmental experts will help us adapt the platform for wider professional use.
+                </p>
+                <p>
+                    Finally, our long-term goal is to contribute to sustainable building practices by providing an accessible tool that helps individuals and professionals alike make informed, energy-efficient decisions, ultimately helping to reduce global carbon emissions.
+                </p>            </div>
+        </div>
+    
+    </div>
+    
+    
+    
+    
+
+    
+
+    <!-- Include the footer -->
+    <div id="footer"></div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='file/app.js') }}"></script>
+
+
+</body>
+</html>
